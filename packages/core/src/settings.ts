@@ -71,6 +71,7 @@ import {
   Hotkey as HotkeyDef,
   type HotkeyOs,
   hotkeyRefusal,
+  QUICK_PROFILES,
   SidebarHideable,
   SidebarScreen,
   sidebarScreens,
@@ -1054,6 +1055,7 @@ interface DeviceRow {
   readonly sidebar_hidden: string | null;
   readonly search_on: string | null;
   readonly names_on: string | null;
+  readonly quick_profiles: string | null;
   readonly removed_profile: string | null;
   readonly removed_at: number | null;
   readonly welcome: "open" | "done" | null;
@@ -1101,6 +1103,7 @@ const devicePrefs = [
   ["sidebarHidden", "sidebar_hidden", "ids", "restore"],
   ["searchOn", "search_on", "text", "restore"],
   ["namesOn", "names_on", "text", "restore"],
+  ["quickProfiles", "quick_profiles", "json", "restore"],
 ] as const;
 /** The preferences a device's Restore puts back to what Arroxy ships. */
 export type DevicePref = Extract<
@@ -1117,12 +1120,14 @@ const storedPref = (how: (typeof devicePrefs)[number][2], v: unknown): string | 
       : 0
     : how === "ids"
       ? JSON.stringify([...new Set(v as ReadonlyArray<string>)])
-      : how === "hotkey"
-        ? JSON.stringify({
-            key: (v as Hotkey).key,
-            modifiers: [...new Set((v as Hotkey).modifiers)].sort(),
-          })
-        : (v as string | number);
+      : how === "json"
+        ? JSON.stringify(v)
+        : how === "hotkey"
+          ? JSON.stringify({
+              key: (v as Hotkey).key,
+              modifiers: [...new Set((v as Hotkey).modifiers)].sort(),
+            })
+          : (v as string | number);
 // The ids this version knows in each list of them.
 const knownIds = {
   sidebarOrder: Schema.is(SidebarScreen.strict),
@@ -1147,6 +1152,7 @@ const readPref = (
     );
     return known.length === 0 ? undefined : known;
   }
+  if (how === "json") return JSON.parse(String(v));
   if (how !== "hotkey") return v;
   // A stored hotkey the contract or this computer no longer takes, such as
   // one `hotkeyRefusal` refuses, reads as unset: Arroxy's shipped keys.
@@ -1179,7 +1185,13 @@ export const shippedDevice = {
   sidebarHidden: [],
   searchOn: "youtube",
   namesOn: "youtube",
+  // Beside 1080p video, which a device starts with; `shippedQuick` for another.
+  quickProfiles: ["builtin.audio"],
 } as const;
+// The quick profiles a device has until its person picks some: sound beside a
+// video profile, and a video beside Audio only, which would stand there twice.
+const shippedQuick = (active: string | null): ReadonlyArray<string> =>
+  active === "builtin.audio" ? [STARTING_PROFILE] : shippedDevice.quickProfiles;
 
 const parse = (s: string): Obj => {
   const v = JSON.parse(s) as unknown;
@@ -1990,6 +2002,7 @@ export const makeSettings = (
             UPDATE settings_devices SET removed_profile = NULL, removed_at = NULL
             WHERE removed_profile = ${key} RETURNING id`)
             changes.push({ type: "device", key: d.id });
+        if (restoring) changes.push(...(yield* quickChanged(key)));
         for (const [x, ord] of respaced) {
           yield* profileRow(x, { ord });
           changes.push({ type: "profile", key: x.key });
@@ -2452,6 +2465,27 @@ export const makeSettings = (
       });
     });
 
+  // The devices whose quick profiles change as `key` is removed or back: each
+  // that picked it, and each that has those Arroxy ships.
+  const quickChanged = (key: string) =>
+    Effect.map(
+      sql<{ id: string }>`SELECT id FROM settings_devices
+        WHERE quick_profiles IS NULL
+          OR EXISTS (SELECT 1 FROM json_each(quick_profiles) WHERE value = ${key})`,
+      (rows) => rows.map((r): Change => ({ type: "device", key: r.id })),
+    );
+
+  // The quick profiles `keys`, then the removed ones the device has stored, as
+  // far as there is room: a client sees none of those, so it can't send them
+  // back, and each is there again once its profile is.
+  const withRemoved = (keys: ReadonlyArray<string>, stored: string | number | null) =>
+    Effect.gen(function* () {
+      const was = stored === null ? [] : (JSON.parse(String(stored)) as ReadonlyArray<string>);
+      const there = yield* notRemoved(was);
+      const removed = was.filter((key) => !there.includes(key) && !keys.includes(key));
+      return [...keys, ...removed].slice(0, QUICK_PROFILES);
+    });
+
   const stampActive = (id: string, o: WriteOptions) => sql`
     UPDATE settings_devices SET active_at = ${o.at},
       active_device = ${o.who.device === "" ? null : o.who.device},
@@ -2485,6 +2519,10 @@ export const makeSettings = (
         const no = yield* unusable(ref, active, ["patch", "activeProfile"], row.revision);
         if (no !== undefined) return no;
       }
+      for (const [i, key] of ((p["quickProfiles"] ?? []) as ReadonlyArray<string>).entries()) {
+        const no = yield* unusable(ref, key, ["patch", "quickProfiles", i], row.revision);
+        if (no !== undefined) return no;
+      }
       for (const pref of ["searchOn", "namesOn"]) {
         const on = p[pref];
         if (typeof on === "string" && !["", ...sites.searchKeys()].includes(on))
@@ -2495,9 +2533,18 @@ export const makeSettings = (
       for (const [f, column, how] of devicePrefs) {
         const v = p[f];
         if (v === undefined) continue;
-        // "" is unset, as `deviceRow` reads it, and so is a list of nothing.
-        const empty = v === null || v === "" || (Array.isArray(v) && v.length === 0);
-        const stored = empty ? null : storedPref(how, v);
+        // "" is unset, as `deviceRow` reads it, and so is a list of no ids; no quick
+        // profiles is a pick of its own.
+        const empty =
+          v === null || v === "" || (how === "ids" && (v as ReadonlyArray<string>).length === 0);
+        const stored = empty
+          ? null
+          : storedPref(
+              how,
+              f === "quickProfiles"
+                ? yield* withRemoved(v as ReadonlyArray<string>, row[column])
+                : v,
+            );
         if (stored === row[column]) continue;
         sets.push([column, stored]);
         changed.push([f]);
@@ -2615,7 +2662,7 @@ export const makeSettings = (
           yield* stampActive(d.id, o);
           changes.push({ type: "device", key: d.id });
         }
-        changes.push(...everyDefaults);
+        changes.push(...everyDefaults, ...(yield* quickChanged(key)));
         for (const s of remembered) {
           yield* setSite(s.site, key, true);
           changes.push({ type: "site", key: s.site });
@@ -3593,6 +3640,17 @@ export const makeSettings = (
       ];
     });
 
+  // The profiles of `keys` that aren't removed, in their order, each once and no
+  // more than the contract takes: it would refuse the whole record over the
+  // longer list a newer Arroxy may have left in the same database.
+  const notRemoved = (keys: ReadonlyArray<string>) =>
+    Effect.map(
+      Effect.filter([...new Set(keys)], (key) =>
+        Effect.map(profileNow(key), (p) => p !== undefined && p.removed === undefined),
+      ),
+      (there) => there.slice(0, QUICK_PROFILES),
+    );
+
   // A device's record, as the session on `sessionDevice` sees it.
   const deviceRecord = (id: string, sessionDevice: string) =>
     Effect.gen(function* () {
@@ -3605,7 +3663,8 @@ export const makeSettings = (
         const v = d[column];
         const read =
           v === null ? undefined : readPref(f, how, v, id === (yield* thisDevice) ? os : undefined);
-        if (read !== undefined) spec[f] = read;
+        if (read !== undefined)
+          spec[f] = f === "quickProfiles" ? yield* notRemoved(read as ReadonlyArray<string>) : read;
         if (restores === "restore" && v !== null) restore[f] = null;
       }
       return {
@@ -3633,7 +3692,10 @@ export const makeSettings = (
           ...(lacking === undefined ? [] : [yield* askFor(lacking)].filter((a) => a !== undefined)),
         ],
         spec,
-        shipped: shippedDevice,
+        shipped: {
+          ...shippedDevice,
+          quickProfiles: yield* notRemoved(shippedQuick(d.active_profile)),
+        },
         ...(d.active_at === null
           ? {}
           : {

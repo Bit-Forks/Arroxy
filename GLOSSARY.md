@@ -436,11 +436,14 @@ One entry of that list: what links it is about and the profile they get. A site'
 **site's profile**:
 The profile in a site's line, kept by the site apart from its sign-in. Set on the list, or by using a picked profile for the site's links under the add bar.
 
+**quick profile**:
+A profile a device keeps on the add bar, beside its own, to be picked with one press: up to three, pinned by the person in the picker or on Profiles, kept as the device's `quickProfiles`. Until they pin or unpin one it is Audio only, or 1080p video where the device's own is Audio only.
+
 **profile group**:
 A named group the profiles are sorted in, such as Video or For TVs, the same on every client. Each profile is in one: the one the user put it in, else the one it starts in. Arroxy's own groups, the starting groups, always exist, and the user may rename and move them; the user makes, names, moves and removes groups of their own. Never "group" alone where a set's `groupBy` group could be meant.
 
 **pin**:
-The version a task reads its profile's and the user's defaults' layers at. What a person pins is a choice (pinned choice).
+The version a task reads its profile's and the user's defaults' layers at. What a person pins is a choice (pinned choice) or a profile (quick profile).
 
 **pinned choice**:
 A choice that leads every choice editor, on every client, and that Just this once offers; in Settings the pinned ones have a page of their own. An editor starts with a few, the starting pins, which follow what the download makes; the user pins others and unpins any, and only what they changed is kept, as the setting `pinned_choices`.

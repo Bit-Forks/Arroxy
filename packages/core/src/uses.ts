@@ -244,6 +244,7 @@ const deviceNames = {
   sidebarHidden: "sidebar_hidden",
   searchOn: "search_on",
   namesOn: "names_on",
+  quickProfiles: "quick_profiles",
 } as const satisfies { readonly [K in DevicePref]: string };
 
 /** One thing's name, and a short fingerprint of the value it stands at, which tells a later value from it and is too short to tell the value by. */

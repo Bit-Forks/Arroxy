@@ -3325,6 +3325,12 @@
     "downloadCopied": "Download the copied link",
     "quit": "Quit Arroxy"
   },
+  "quick": {
+    "add": "Keep {profile} on the download bar",
+    "remove": "Take {profile} off the download bar",
+    "full": "The download bar has room for {most}. Take one off first.",
+    "hint": "Pin up to {most} to keep them on the download bar."
+  },
   "switcher": {
     "label": "Profile: {profile}. Switch profile",
     "labelNone": "Switch profile",

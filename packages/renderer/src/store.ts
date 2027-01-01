@@ -272,6 +272,8 @@ export type Prefs = {
   readonly searchOn: string | undefined;
   /** The same for a list of names. */
   readonly namesOn: string | undefined;
+  /** The profiles kept on the download bar beside its own, by key (`view/quickProfiles.ts`); undefined until the core says. */
+  readonly quickProfiles: ReadonlyArray<string> | undefined;
   /** The preferences the user set, which null puts back to what Arroxy ships. */
   readonly userSet: ReadonlySet<Pref>;
 };

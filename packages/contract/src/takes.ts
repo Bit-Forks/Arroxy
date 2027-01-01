@@ -79,6 +79,7 @@ export const takes = {
   search_words_at_most_characters: e("words of at most {max} characters", { max: Schema.Int }),
   note_at_most_characters: e("a note of at most {max} characters", { max: Schema.Int }),
   contact_at_most_characters: e("a contact of at most {max} characters", { max: Schema.Int }),
+  quick_profiles: e("a list of at most {most} profiles", { most: Schema.Int }),
   at_most_screenshots: e("at most {max} screenshots", { max: Schema.Int }),
   // `names`: the fields, in one list.
   at_most_one_of: e("at most one of {names}", { names: OwnText }),

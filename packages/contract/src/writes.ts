@@ -1120,6 +1120,13 @@ export const SidebarHideable = enumOf("SidebarHideable", {
 const Zoom = Schema.Int.check(
   Schema.isBetween({ minimum: 50, maximum: 300 }, takesNote("zoom_percent", { min: 50, max: 300 })),
 );
+// The most a device keeps on the download bar: with its own that is four in a
+// row, as many names as a narrow window still shows.
+export const QUICK_PROFILES = 3;
+const QuickProfiles = checked(
+  arr(ProfileKey),
+  Schema.isMaxLength(QUICK_PROFILES, takesNote("quick_profiles", { most: QUICK_PROFILES })),
+);
 // What a device's preferences are when unset, as Arroxy ships them.
 export const DeviceShipped = struct({
   theme: opt(Theme),
@@ -1140,6 +1147,7 @@ export const DeviceShipped = struct({
   sidebarHidden: opt(arr(SidebarHideable)),
   searchOn: opt(SearchKey),
   namesOn: opt(SearchKey),
+  quickProfiles: opt(QuickProfiles),
 });
 
 // A device's own preferences; settings are only the core's.  Unset, each
@@ -1198,6 +1206,14 @@ export const DeviceW = writable(
     sidebarHidden: unsettable(arr(SidebarHideable), "What its window's sidebar leaves out"),
     searchOn: unsettable(SearchKey, "The search its typed words go to"),
     namesOn: unsettable(SearchKey, "The search a list of names goes to"),
+    // The profiles the download bar shows beside its own, in this order, each
+    // picked with one press; empty for none.  A removed one is refused, and
+    // one removed later is left out until it is back.  Its own may be among
+    // them, for the day it has another.
+    quickProfiles: unsettable(
+      QuickProfiles,
+      "The profiles kept on the download bar beside its own, in order, at most 3",
+    ),
   },
   {
     ...dismiss,

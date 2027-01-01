@@ -211,11 +211,16 @@ const devicePrefs = [
   "sidebarHidden",
   "searchOn",
   "namesOn",
+  "quickProfiles",
 ] as const satisfies ReadonlyArray<Pref>;
 
 // Those shown as the person left them before the core has them: a list, sent
 // whole, so that each change builds on the one before it.
-const shownAtOnce = ["sidebarOrder", "sidebarHidden"] as const satisfies ReadonlyArray<Pref>;
+const shownAtOnce = [
+  "sidebarOrder",
+  "sidebarHidden",
+  "quickProfiles",
+] as const satisfies ReadonlyArray<Pref>;
 
 /** `pending`: this window's changes that `d` doesn't hold yet (`heldPrefs`). */
 const prefsOf = (
@@ -247,6 +252,7 @@ const prefsOf = (
     zoom: number;
     searchOn: string;
     namesOn: string;
+    quickProfiles: ReadonlyArray<string>;
   }>;
   // Until the core answers, the colours, text, language, zoom and sidebar it last gave.
   const kept = d === undefined ? lastShown() : undefined;
@@ -276,6 +282,7 @@ const prefsOf = (
     sidebarHidden: spec.sidebarHidden ?? d?.shipped.sidebarHidden ?? kept?.sidebarHidden ?? [],
     searchOn: spec.searchOn ?? d?.shipped.searchOn,
     namesOn: spec.namesOn ?? d?.shipped.namesOn,
+    quickProfiles: spec.quickProfiles ?? d?.shipped.quickProfiles,
     userSet: new Set<Pref>([
       ...devicePrefs.filter((k) => spec[k] !== undefined),
       ...(engine === null ? [] : (["searchEngine"] as const)),

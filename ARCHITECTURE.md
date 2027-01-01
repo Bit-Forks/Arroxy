@@ -161,7 +161,7 @@ A few rules describe features designed but not built yet, such as subscriptions,
   Why: removing never fails nor changes what a subscription downloads.
 - **Settings, profiles and subscriptions live in the core, typed in the contract** (`docs/adr/0009-choices-in-layers-kept-in-the-core.md`); a file is only a way in or out, through the contract.
   Profiles and subscriptions keep a key, chosen or generated and never changed.
-  What changes how the core downloads, the user's defaults included, is global; a device's own preferences, such as its active profile or theme, are per device.
+  What changes how the core downloads, the user's defaults included, is global; a device's own preferences, such as its active profile, quick profiles or theme, are per device.
   The clients proving themselves with the daemon's own token are one device, and each paired device is another.
 - **A client keeps only what it needs while it has no session,** such as window bounds and a copy of its language and theme, which the core's values replace whenever a session opens.
   Why: the screens shown while the daemon starts or has failed already use the user's language and theme.

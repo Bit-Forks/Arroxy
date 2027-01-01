@@ -94,6 +94,7 @@ import { tips } from "./migrations/tips.ts";
 import { folders } from "./migrations/folders.ts";
 import { gates } from "./migrations/gates.ts";
 import { listFiles } from "./migrations/list-files.ts";
+import { quickProfiles } from "./migrations/quick-profiles.ts";
 import { reading } from "./migrations/reading.ts";
 import { texts } from "./migrations/texts.ts";
 import { transcriptWork } from "./migrations/transcript-work.ts";
@@ -170,6 +171,7 @@ const shipped: ReadonlyArray<ReadonlyArray<string>> = [
   reading,
   sidebar,
   termsByClient,
+  quickProfiles,
 ];
 /** What a core with every area on runs: a release's, then what no release keeps yet. */
 export const allMigrations: ReadonlyArray<ReadonlyArray<string>> = [...shipped, texts];

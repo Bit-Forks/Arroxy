@@ -11899,6 +11899,24 @@
       "note": "Tray menu item that quits the application entirely."
     }
   },
+  "quick": {
+    "add": {
+      "text": "Keep {profile} on the download bar",
+      "note": "Name and hint of the pin button beside a profile (a saved set of download settings) in the profiles menu and in the list of profiles. Pressed, it puts the profile on the bar where a person pastes a link, so that one press picks it without opening the menu. {profile} is the profile's name, such as Audio only or 720p video."
+    },
+    "remove": {
+      "text": "Take {profile} off the download bar",
+      "note": "Hint of the same pin button once the profile stands on the download bar: pressed, it goes from the bar and stays in the menu and the list. {profile} is the profile's name, such as Audio only."
+    },
+    "full": {
+      "text": "The download bar has room for {most}. Take one off first.",
+      "note": "Hint of the pin button beside a profile (a saved set of download settings) when the bar where a person pastes a link already holds as many profiles as it can. {most} is that number, 3."
+    },
+    "hint": {
+      "text": "Pin up to {most} to keep them on the download bar.",
+      "note": "Sentence at the top of the profiles menu, after the one saying which downloads a pick is for. A profile is a saved set of download settings; the pin button beside each keeps it on the bar where a person pastes a link, so that one press picks it. {most} is the most it holds, 3."
+    }
+  },
   "switcher": {
     "label": {
       "text": "Profile: {profile}. Switch profile",

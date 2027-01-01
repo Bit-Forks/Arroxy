@@ -5927,6 +5927,10 @@
         "text": "Side of the Downloads panel",
         "note": "Name of the option that says on which side of the built-in browser's page, right or left, the list of downloads stands. Shown in a list of settings to put back, and in a button's hint."
       },
+      "quickProfiles": {
+        "text": "Profiles on the download bar",
+        "note": "Name of the option that holds the profiles (saved sets of download settings, such as Audio only) a person keeps on the bar where they paste a link, beside their usual one, each picked with one press. Shown in a list of settings to put back, and in a button's hint."
+      },
       "downloadsPosition": {
         "text": "Position of the Downloads panel",
         "note": "Name of the option that says whether the list of downloads stands beside the site shown in the built-in browser or over it. Shown in a list of settings to put back, and in a button's hint."
@@ -10400,6 +10404,10 @@
     "search_words_at_most_characters": {
       "text": "words of at most {max} characters",
       "note": "What a field takes, said after the word takes in a refusal that lists the field (for example a flag that got a wrong value). A phrase, no capital, no final period; several can be joined as alternatives. {max} is the highest allowed value."
+    },
+    "quick_profiles": {
+      "text": "a list of at most {most} profiles",
+      "note": "What a field takes, said after the word takes in a refusal that lists the field (for example a flag that got a wrong value). A phrase, no capital, no final period; several can be joined as alternatives. {most} is the highest allowed number, such as 3; a profile is a saved set of download settings, such as Audio only."
     },
     "at_most_screenshots": {
       "text": "at most {max} screenshots",
