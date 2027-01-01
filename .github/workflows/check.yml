@@ -175,7 +175,9 @@ jobs:
           echo "package.log" >> "$RUNNER_TEMP/checks-ran"
           display=()
           [ "$RUNNER_OS" != Linux ] || display=(xvfb-run -a)
-          ARROXY_PACKAGE="$RUNNER_TEMP/arroxy-package" bash ../ci/scripts/ci-hosted.sh run \
+          # On Windows a test mounts a drive, and the installer starts the app
+          # through the desktop, which is an administrator's there.
+          ARROXY_PACKAGE="$RUNNER_TEMP/arroxy-package" bash ../ci/scripts/ci-hosted.sh run --administrator \
             "${display[@]}" pnpm exec vitest run .package.test. 2>&1 | tee "$RUNNER_TEMP/logs/package.log"
       - name: shell journeys
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' && contains(matrix.part, 'app') }}
