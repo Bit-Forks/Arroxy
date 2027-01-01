@@ -2445,3 +2445,30 @@ Everyone means the window, on a line at the top of Downloads, under All, unless 
 - Looking up every name before its request goes, over https too: Chromium shares no such look-up with the request, so nearly every request would cost two, and the answer would still be what to check.
   Only a request that does more than read is held for one there, once for each site it goes to.
 - Clearing Explore's whole cache when a name turns out to lead to a local address: only what was kept of that name can speak for it, and Electron drops one origin's files alone.
+
+## Landing
+
+How a branch's commits get from the landing queue to `next` and to the public repository. The queue itself is `scripts/land.ts` and `scripts/queue/`.
+
+- **GitHub holds the same commits under other hashes:** each with its files, message, people and dates, in a history that shares no commit with `next`'s (`scripts/queue/public-twin.ts`). So a push can never carry the private history along, and a stack or `next` itself goes there only as such a twin.
+- **A twin stands on the newest commit of GitHub's `main` whose files `next` has had,** however far back in `next`, and takes along what landed since.
+  Why: whichever machines tested a landing, the next stack can go to GitHub at once; `main` follows when it can, and nothing waits for it.
+- **What may not go public yet is said by a person at the join, never guessed from the code,** above all a fix for a security hole before its release (`Entry.notPublic`); a branch that holds such a one's commits is held with it. Every move of `next` records whether it may go public (`State.landings`).
+  The list of such fixes that every tool sending work to GitHub reads is a second net, for one that joined without the mark (`scripts/queue/not-public.ts`).
+  One that may not, or that has no record, keeps itself and everything after it off GitHub, stacks and `main` alike, and the project's own machines test the stacks; it ends when the maintainer moves `main` past it by hand.
+  Why: a later stack's twin takes along what landed before it, so a held landing would go out with the next ordinary one.
+  A stack kept off GitHub only for what landed before it is `behind`, and its own landing is not held back: otherwise one held landing would hold every later one for good, past the release that made it public.
+- **What the check can't clear stays home:** a private word, an unknown author, a link no one answered for or a change under `.github/` makes a stack `private`, and its landing is held back.
+  A check that fails to run sends nothing out either, but holds no landing back, since the next stack's check reads again all that landed, and fails itself where it can no longer tell.
+  Only a stack that may go public but isn't tested there (too long, a merge, a branch with no review) is `refused`; one that is both is `private`.
+- **A link is answered for by a person at the join,** since no program can tell a made-up one from one out of someone's report; one in the shape of a real person's post is never let in (`scripts/queue/added-links.ts`). The links of what has landed are checked again before it goes out.
+- **One of two sides decides a stack** (`scripts/queue/stack-test.ts`, the only code that knows there are two): the one the shared state named when the stack was pushed (`pnpm land --decides`). While home decides, GitHub tests the stack beside it, which is how its record is made; while GitHub decides, home starts no run until a stack comes back to it.
+  Why: the project's own machines are needed for other work, and a second run of every stack would hold them for an answer no one reads. A stack that comes back costs a whole home run, which is rare.
+  The release gate reads home's run of its candidate, so home decides again before a candidate is pushed.
+  Ruled out: a constant in the code, since going back to the project's own machines must need no landing.
+- **A stack changes sides once at most, from GitHub to home,** when GitHub won't judge it, shows no run of it for five minutes, or is out of reach for five minutes.
+  A red one GitHub gave stands until one more run is asked for. Home takes the stack over when that run is asked for and GitHub won't judge it or its run ends without judging it, or after an hour of silence about it, counted from the first question left unanswered.
+  Why: with a free choice between two verdicts, a lost connection would land on home's green what GitHub had found red.
+- **GitHub's answer about a stack has two kinds of no verdict:** `unjudged` is final, and home runs the stack and decides; `unknown` says nothing yet, so it is asked again (`scripts/hosted-check.ts`, `Answer`).
+- **The push of a stack's branch is what starts its test:** its name holds the stack and the run it comes after, so two drivers start one run, and none can die between a push and a start.
+- **GitHub's `main` moves only forward, to the twin of `next`'s tip,** from the commit it was just read at. The switch for it is off, and a hold keeps `main` where it is around a release, while stacks go on being tested.
