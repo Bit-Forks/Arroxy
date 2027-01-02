@@ -623,6 +623,8 @@ export const makeFront = (deps: {
   // `audience`: who reads them, which decides the asks only a person's
   // client is shown.
   readonly notices: (audience: Audience) => Effect.Effect<ReadonlyArray<HostNotice>>;
+  // What an add's report tells this kind of client of what Arroxy is for (Host's).
+  readonly termsTold?: (client: string) => Effect.Effect<ReadonlyArray<HostNotice>>;
   // The running version's release notes, the way back to What's new.
   readonly releaseNotes: { readonly version: string; readonly page: string };
   // The notes a person has not been told (release-notes.ts, `unreadNotes`),
@@ -2092,17 +2094,14 @@ export const makeFront = (deps: {
           contract: deps.contract,
           platform: host.platform,
           tools: deps.tools(),
-          // Whether a person read what Arroxy is for stays here (terms.ts).
-          told: told
-            .filter((n) => n.code !== "terms_unanswered")
-            .map((n) => ({
-              code: n.code,
-              ...((params) => (Object.keys(params).length === 0 ? {} : { params }))(
-                putIn(notices[n.code], n.params),
-              ),
-              message: english(notices[n.code], n.params),
-              at: rfc3339(n.at),
-            })),
+          told: told.map((n) => ({
+            code: n.code,
+            ...((params) => (Object.keys(params).length === 0 ? {} : { params }))(
+              putIn(notices[n.code], n.params),
+            ),
+            message: english(notices[n.code], n.params),
+            at: rfc3339(n.at),
+          })),
           setups: host.setups.map((l) => ({
             at: rfc3339(l.at),
             tool: l.tool,
@@ -3192,13 +3191,11 @@ export const makeFront = (deps: {
       );
       // The profile the add resolved, a removed one included.
       const used = yield* settings.used(r.profile, r.pin);
-      // New downloads wait until a person has read what Arroxy is for: said here
-      // too, since a script or an agent may never read the queue.  What works
-      // on a file the person has doesn't wait.
-      const unread =
-        acting >= 0
-          ? []
-          : (yield* deps.notices(audienceOf(session))).filter((n) => n.code === "terms_unanswered");
+      // Said here, since a script or an agent may never read the queue.  What
+      // works on a file the person has is no new download.
+      const terms = yield* acting >= 0 || deps.termsTold === undefined
+        ? Effect.succeed([])
+        : deps.termsTold(session.client);
       return {
         outcome: skipped.length > 0 ? "partial" : "created",
         add: { _tag: "add", key: r.key },
@@ -3214,7 +3211,7 @@ export const makeFront = (deps: {
             }
           : {}),
         skipped: limit === undefined ? skipped : groupSkips(skipped),
-        notices: unread.map((n) => noticeView(n, "0", false)),
+        notices: terms.map((n) => noticeView(n, "0", false)),
       };
     });
 

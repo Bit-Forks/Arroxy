@@ -538,8 +538,8 @@ export const holds = {
   // Its add's start time (writes.ts, `Schedule`), which Start now passes.
   starts_at: h("want", "arroxy", "Starts at {at}", { at: Instant }),
   // Nobody has read what Arroxy is for yet (the setting `terms`), so no
-  // download added since starts.  Only that answer lifts it, and one yes, in
-  // any client, lifts it for all.
+  // download added since in the window or the phone web app starts.  Only that
+  // answer lifts it, and one yes, in any client, lifts it for all.
   terms_unread: h("want", "person", "Waiting for you to read what Arroxy is for"),
   // The site serves it later and doesn't say when, or the time it said has
   // passed.
@@ -2048,15 +2048,24 @@ export const notices = {
   // The core's record, where reports go out from the first start and the
   // law asks only that the user is told and may turn them off.
   usage_reports_on: c("config", `Anonymous usage reports are on. ${usageReportsSend}`), // actions keep_usage_reports, turn_off_usage_reports
-  // The core's record: nobody has read what Arroxy is for, so new downloads
-  // wait (the hold `terms_unread`).  `updated`: this core had downloads before
+  // The core's record, for a person's client: nobody has read what Arroxy is
+  // for, so downloads added in it wait (the hold `terms_unread`).  `updated`: this core had downloads before
   // it first asked, and those go on.  A client shows the whole text (the client
   // package's terms.ts) with the action, never the action alone.
   terms_unanswered: c(
     "want",
-    "New downloads wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
+    "Downloads you add in Arroxy's window wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
     { updated: Schema.Boolean },
   ), // action understand
+  // On an add's report to a client with no page to show, such as the CLI, an
+  // agent's or the browser extension, once to each kind: what using Arroxy
+  // means, while nobody has answered `terms`.  It asks nothing and holds
+  // nothing.
+  terms_note: c(
+    "want",
+    "By using Arroxy, you agree to download only what you have the right to. Full terms: {page}",
+    { page: OwnText.annotateKey({ description: "The page with the full terms" }) },
+  ),
   // The core's record, while one of the core's own first-start questions
   // stands (first-start.ts, `coreQuestions`): where downloads go, which no
   // client answered yet.  Unanswered, each goes to its kind's folder.

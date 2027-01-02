@@ -1416,8 +1416,9 @@ export const settingFields = {
   usage_reports: Schema.Boolean,
   // The person's word that they read what Arroxy is for and what is up to them
   // (the client package's terms.ts has the text).  Until it is given once, in
-  // any client, no download added since starts, and each waits as
-  // `terms_unread`.  It stays on the core's computer: nothing reports it.
+  // any client, no download added since in the window or the phone web app
+  // starts, and each waits as `terms_unread`; one any other client adds never
+  // does.  It stays on the core's computer: nothing reports it.
   terms: Terms,
   // A tool's own file on the core's computer, run instead of the version
   // Arroxy lists, untested and never updated, until unset.  Set
@@ -1524,7 +1525,7 @@ export const settingKeyMessages = {
   incoming_port: "The port torrents listen on",
   usage_reports: `Send anonymous usage reports. ${usageReportsSend}`,
   terms:
-    "Whether you have read what Arroxy is for and what is up to you; until you have, new downloads wait",
+    "Whether you have read what Arroxy is for and what is up to you; until you have, downloads you add in Arroxy's window wait",
   "tools.yt-dlp": ownToolMessage("yt-dlp"),
   "tools.gallery-dl": ownToolMessage("gallery-dl"),
   "tools.ffmpeg": ownToolMessage("ffmpeg"),

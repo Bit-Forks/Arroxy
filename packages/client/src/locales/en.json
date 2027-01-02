@@ -189,7 +189,8 @@
     "star_ask": "Enjoying Arroxy? A star on GitHub helps others find it.",
     "tip": "A tip about something Arroxy can do",
     "usage_reports_on": "Anonymous usage reports are on. Arroxy sends its version, how and when it was installed, your system and language, how often downloads worked on each site, why some failed and whether you were signed in, how the site answered and whether Arroxy had what it asked for, and how setting up its tools went. It also sends how you use it, by name only: the features and buttons you used (command line and agent apps too), whether you downloaded videos, sound, pictures or other files (and the type of those other files, such as ZIP or PDF, never their names), the settings you changed, and whether its requests, such as for a star on GitHub or for feedback, came up and got a yes. Our server also counts your country. The reports never hold your links, files, sign-ins or a setting's value",
-    "terms_unanswered": "New downloads wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
+    "terms_unanswered": "Downloads you add in Arroxy's window wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
+    "terms_note": "By using Arroxy, you agree to download only what you have the right to. Full terms: {page}",
     "download_folder_unanswered": "Where should downloads go? Until you answer, each goes to your usual folder for its kind, such as your videos or music folder",
     "start_at_login_unanswered": "Open Arroxy when you log in? Your downloads then continue without you opening it. Until you answer, it doesn't start at login",
     "profile_removed_active": "{count, plural, one {# device used this profile and now uses {profile}} other {# devices used this profile and now use {profile}}}",
@@ -847,7 +848,7 @@
     "title": "Before you start",
     "title_updated": "Before you go on",
     "lead": "What Arroxy is for, and what is up to you.",
-    "lead_updated": "New in this version: what Arroxy is for, and what is up to you. Downloads you already added keep running; new ones wait.",
+    "lead_updated": "New in this version: what Arroxy is for, and what is up to you. Downloads you already added keep running; new ones you add here wait.",
     "point": {
       "for": "For content you have the right to download",
       "for_text": "Your own, what anyone may copy, and what its owner, the site or the law lets you download. Please don't use Arroxy for anything else.",
@@ -2561,9 +2562,9 @@
       "needsYes": "Nothing was reset. Add --yes to reset without being asked"
     },
     "terms": {
-      "started": "Thank you. New downloads start now.",
-      "standing": "You have said that you understand, so new downloads start.",
-      "unread": "New downloads wait until you say that you understand: run {command}"
+      "started": "Thank you. Arroxy won't ask you this again.",
+      "standing": "You have said that you understand.",
+      "unread": "To say that you understand, run {command}"
     },
     "goBack": {
       "noWayBack": "This Arroxy wasn't installed over an earlier one, so there's nothing to go back to.",

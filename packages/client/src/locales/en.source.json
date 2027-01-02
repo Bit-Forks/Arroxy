@@ -691,8 +691,12 @@
       "note": "Notice confirming anonymous usage reports are on. It says what is sent: the version; how and when Arroxy was installed (the way, such as an installer or a package manager, and roughly how long ago); the system and language; for each site roughly how often downloads worked there, why some of them failed (only the sort of reason, such as the connection or a needed sign-in), and whether the person was signed in there; how the site answered (the same site: for example, it served the download, asked Arroxy to slow down or refused it), and whether Arroxy had what the site asked it for (programs exchange it: the person never sees it or gives it); and how setting up Arroxy's own tools (the programs it runs, such as yt-dlp) went. Then how the person uses Arroxy, where \"by name only\" covers all that follows: only names are sent, of the features and buttons they used (the command line and AI agent apps such as Claude or Cursor count as features), of the sorts of things they downloaded (video, sound, pictures, or any other files, and of those other files alone their type, such as ZIP or PDF, never which ones), of the settings they changed, and of the requests Arroxy itself makes of the person: whether one came up in the window, and whether the person said yes to it (\"got a yes\"). The server the reports reach also counts countries, from the connection. Keep it short. The reports never hold links, files, sign-ins or a setting's value: say it of the reports, not of Arroxy, since feedback can carry links."
     },
     "terms_unanswered": {
-      "text": "New downloads wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
-      "note": "Notice in the list of messages while nobody has read the page that says what Arroxy is for and what is up to the person, which must be read once before anything new downloads. {updated} is true for someone who used Arroxy before this page existed. The button beside it, or a command, shows the page."
+      "text": "Downloads you add in Arroxy's window wait until you have read what Arroxy is for and what is up to you{updated, select, true {. Downloads you already added keep running} other {}}",
+      "note": "Notice in the window's list of messages while nobody has read the page that says what Arroxy is for and what is up to the person, which must be read once before anything added in the window downloads. {updated} is true for someone who used Arroxy before this page existed. The button beside it shows the page."
+    },
+    "terms_note": {
+      "text": "By using Arroxy, you agree to download only what you have the right to. Full terms: {page}",
+      "note": "Shown once, in a terminal or by an AI agent, under the first download added there. It asks nothing. {page} is a web address and stays as it is."
     },
     "download_folder_unanswered": {
       "text": "Where should downloads go? Until you answer, each goes to your usual folder for its kind, such as your videos or music folder",
@@ -3127,8 +3131,8 @@
       "note": "Line under the heading Before you start."
     },
     "lead_updated": {
-      "text": "New in this version: what Arroxy is for, and what is up to you. Downloads you already added keep running; new ones wait.",
-      "note": "Line under the heading Before you go on, for someone who already used Arroxy and has just updated it."
+      "text": "New in this version: what Arroxy is for, and what is up to you. Downloads you already added keep running; new ones you add here wait.",
+      "note": "Line under the heading Before you go on, for someone who already used Arroxy and has just updated it. 'Here' is Arroxy's window: downloads added in a terminal or by an AI agent don't wait."
     },
     "point": {
       "for": {
@@ -8769,15 +8773,15 @@
     },
     "terms": {
       "started": {
-        "text": "Thank you. New downloads start now.",
+        "text": "Thank you. Arroxy won't ask you this again.",
         "note": "Answer of the command `arroxy terms` once the person said that they understand."
       },
       "standing": {
-        "text": "You have said that you understand, so new downloads start.",
+        "text": "You have said that you understand.",
         "note": "Last line of the command `arroxy terms` when the person had already said it."
       },
       "unread": {
-        "text": "New downloads wait until you say that you understand: run {command}",
+        "text": "To say that you understand, run {command}",
         "note": "Last line of the command `arroxy terms` where it can't ask, as in a script. {command} is a shell command and stays as it is."
       }
     },

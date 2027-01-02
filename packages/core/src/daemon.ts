@@ -43,7 +43,7 @@ import { makeDispatcher } from "./dispatcher.ts";
 import { isRefusal, makeFront, type Front } from "./front.ts";
 import { makeFullDisk } from "./full-disk.ts";
 import { english } from "./english.ts";
-import { refusals } from "@arroxy/contract/codes";
+import { notices, refusals } from "@arroxy/contract/codes";
 import { type DaemonState, handshake } from "./handshake.ts";
 import {
   homes,
@@ -321,7 +321,7 @@ export const runDaemon = (
     readonly loginApplies?: boolean;
     // A test core's release notes in place of the ones the build ships.
     readonly notes?: NotesData;
-    // What whoever runs this core as a server set to say, once and for every
+    // What whoever runs this core as a server may set to say, once and for every
     // client, that they have read what Arroxy is for (`TERMS_VARIABLE`).
     readonly terms?: string;
     readonly script?: string;
@@ -798,8 +798,7 @@ export const runDaemon = (
       // one, so it would act on the values from before a later write.
       //
       // The answer whoever runs the server gave beforehand, written as any
-      // client's is, once.  While there is none, the log says why new
-      // downloads wait and how to answer, since such a core has no window.
+      // client's is, once.
       if (termsSaid === UNDERSTOOD)
         yield* settings
           .write([{ ref: { _tag: "setting", key: "terms" }, patch: { value: UNDERSTOOD } }], {
@@ -808,12 +807,6 @@ export const runDaemon = (
             at: yield* now,
           })
           .pipe(Effect.orDie);
-      if ((yield* settings.read("terms").pipe(Effect.orDie)).value !== UNDERSTOOD)
-        yield* log("terms_unanswered", {
-          waits: "new downloads",
-          answer: `open Arroxy, run "arroxy terms", or start the core with ${TERMS_VARIABLE}=${UNDERSTOOD}`,
-          ...(termsSaid === undefined ? {} : { ignored: `${TERMS_VARIABLE}=${termsSaid}` }),
-        });
       const host = makeHost(
         wake,
         {
@@ -936,6 +929,11 @@ export const runDaemon = (
       const reaped = yield* host.start.pipe(Scope.provide(core));
       const watching = yield* Effect.forkIn(host.watch, core);
       yield* log("reaped", { leftovers: reaped.killed, forgotten: reaped.forgotten });
+      // A server has no window: whoever runs it reads the note here.
+      for (const n of yield* host.termsTold("log"))
+        yield* log(n.code, { says: english(notices.terms_note, n.params) });
+      if (termsSaid !== undefined && termsSaid !== UNDERSTOOD)
+        yield* log("terms_ignored", { said: termsSaid, takes: `${TERMS_VARIABLE}=${UNDERSTOOD}` });
       const library = makeLibrary(
         sql,
         {
@@ -1293,6 +1291,7 @@ export const runDaemon = (
         routeOffers: host.routeOffers,
         installs: () => host.installs(),
         notices: host.notices,
+        termsTold: host.termsTold,
         releaseNotes: host.releaseNotes,
         notes: host.notes,
         dismiss: host.dismiss,

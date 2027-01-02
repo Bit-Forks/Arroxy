@@ -553,7 +553,7 @@ A code with parameters for something that didn't succeed: an attempt, or a call 
 How a step ends when no attempt or hold is left, so a person must act: a code with parameters and the actions that fix it.
 
 **What Arroxy is for**:
-The short text a person has to have read once, on this computer, before anything new downloads: what Arroxy is for, that they are responsible for what they download, and that Arroxy can't check it for them. Their answer is "I understand", given once for the whole core in the window, by `arroxy terms`, in the form an agent's app shows, or by whoever runs a server; the README's Terms say it at length. In code, `terms`.
+The short text a person has to have read once, on this computer, before anything they add in the window downloads: what Arroxy is for, that they are responsible for what they download, and that Arroxy can't check it for them. Their answer is "I understand", given once for the whole core in the window, and as well by `arroxy terms`, in the form an agent's app shows, or by whoever runs a server; the README's Terms say it at length. What is added anywhere else doesn't wait for it: there a short note says once what using Arroxy means. In code, `terms`, and the note `terms_note`.
 _Avoid_: consent, licence agreement, "I agree"
 
 **first start**:

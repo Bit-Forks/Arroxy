@@ -89,6 +89,7 @@ import { descriptions } from "./migrations/descriptions.ts";
 import { subtitleAsks } from "./migrations/subtitle-asks.ts";
 import { subtitleBatches } from "./migrations/subtitle-batches.ts";
 import { terms } from "./migrations/terms.ts";
+import { termsByClient } from "./migrations/terms-by-client.ts";
 import { tips } from "./migrations/tips.ts";
 import { folders } from "./migrations/folders.ts";
 import { gates } from "./migrations/gates.ts";
@@ -168,6 +169,7 @@ const shipped: ReadonlyArray<ReadonlyArray<string>> = [
   postTurns,
   reading,
   sidebar,
+  termsByClient,
 ];
 /** What a core with every area on runs: a release's, then what no release keeps yet. */
 export const allMigrations: ReadonlyArray<ReadonlyArray<string>> = [...shipped, texts];
