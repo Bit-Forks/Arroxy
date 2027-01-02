@@ -188,7 +188,6 @@
     "star_ask": "Gefällt Ihnen Arroxy? Ein Stern auf GitHub hilft anderen, es zu finden.",
     "tip": "Ein Tipp zu etwas, das Arroxy kann",
     "usage_reports_on": "Anonyme Nutzungsberichte sind aktiviert. Arroxy sendet seine Version, Ihr System und Ihre Sprache und meldet, wie und wann Arroxy installiert wurde, wie oft Downloads auf den einzelnen Websites funktioniert haben, warum einige fehlgeschlagen sind, ob Sie dort angemeldet waren, wie die Website geantwortet hat, ob Arroxy das hatte, was sie verlangt hat, und wie die Einrichtung seiner Tools verlaufen ist. Außerdem meldet Arroxy, wie Sie es nutzen, und nennt dabei nur die Namen: welche Funktionen und Schaltflächen Sie verwendet haben (auch Befehlszeile und KI-Agenten-Apps), ob Sie Videos, Audio, Bilder oder andere Dateien heruntergeladen haben (bei anderen Dateien auch den Dateityp, etwa ZIP oder PDF, jedoch nie Dateinamen), welche Einstellungen Sie geändert haben und ob Bitten von Arroxy angezeigt wurden, etwa um einen Stern auf GitHub oder um Feedback, und ob Sie Ja dazu gesagt haben. Unser Server zählt außerdem Ihr Land mit. Die Nutzungsberichte enthalten niemals Ihre Links, Dateien, Anmeldedaten oder die Werte von Einstellungen",
-    "terms_unanswered": "Neue Downloads warten, bis Sie gelesen haben, wofür Arroxy gedacht ist und was in Ihrer Verantwortung liegt{updated, select, true {. Bereits hinzugefügte Downloads laufen weiter} other {}}",
     "download_folder_unanswered": "Wo sollen Downloads gespeichert werden? Bis Sie antworten, wird jeder Download in Ihrem üblichen Ordner für den jeweiligen Dateityp gespeichert, etwa im Ordner für Videos oder Musik",
     "start_at_login_unanswered": "Arroxy bei der Anmeldung öffnen? Ihre Downloads laufen dann weiter, ohne dass Sie es öffnen. Bis Sie antworten, startet es nicht bei der Anmeldung",
     "profile_removed_active": "{count, plural, one {# Gerät hat dieses Profil verwendet und verwendet jetzt {profile}} other {# Geräte haben dieses Profil verwendet und verwenden jetzt {profile}}}",
@@ -845,7 +844,6 @@
     "title": "Bevor Sie anfangen",
     "title_updated": "Bevor Sie weitermachen",
     "lead": "Wofür Arroxy gedacht ist und was in Ihrer Verantwortung liegt.",
-    "lead_updated": "Neu in dieser Version: wofür Arroxy gedacht ist und was in Ihrer Verantwortung liegt. Bereits hinzugefügte Downloads laufen weiter; neue warten.",
     "point": {
       "for": "Für Inhalte, die Sie herunterladen dürfen",
       "for_text": "Ihre eigenen Inhalte, Inhalte, die jeder kopieren darf, und Inhalte, deren Download Ihnen der Inhaber, die Website oder das Gesetz erlaubt. Bitte nutzen Sie Arroxy für nichts anderes.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Suchmaschine",
       "searchOn": "Suchen auf",
       "downloadsSide": "Seite des Bereichs „Downloads“",
+      "quickProfiles": "Profile in der Download-Leiste",
       "downloadsPosition": "Position des Bereichs „Downloads“",
       "sidebarOrder": "Einträge der Seitenleiste",
       "notifications": "Benachrichtigen, wenn Arroxy Sie braucht",
@@ -2509,11 +2508,6 @@
       "commands": "Geben Sie an, welcher Teil zurückgesetzt werden soll: --settings, --profiles, --sign-ins oder --downloads.",
       "needsYes": "Es wurde nichts zurückgesetzt. Fügen Sie --yes hinzu, um ohne Nachfrage zurückzusetzen"
     },
-    "terms": {
-      "started": "Vielen Dank. Neue Downloads starten jetzt.",
-      "standing": "Sie haben bereits bestätigt, dass Sie verstanden haben, daher starten neue Downloads.",
-      "unread": "Neue Downloads warten, bis Sie bestätigen, dass Sie verstanden haben: Führen Sie {command} aus"
-    },
     "goBack": {
       "noWayBack": "Diese Arroxy-Installation hat keine frühere ersetzt, daher gibt es keine Version, zu der Sie zurückkehren können.",
       "intro": "rollback: So kehren Sie zu Ihrem früheren Arroxy zurück. Arroxy erledigt nichts davon für Sie.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "eine Kontaktangabe mit höchstens {max} Zeichen",
     "search_words": "durch einzelne Leerzeichen getrennte Wörter, ohne Leerzeichen am Anfang oder Ende",
     "search_words_at_most_characters": "Wörter mit insgesamt höchstens {max} Zeichen",
+    "quick_profiles": "eine Liste mit höchstens {most} Profilen",
     "at_most_screenshots": "höchstens {max} Screenshots",
     "at_most_one_of": "höchstens eines von {names}",
     "field_or_part": "eines von {fields} oder ein Teil davon über einen Pfad mit Punkten, etwa {example}",

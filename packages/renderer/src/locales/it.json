@@ -3309,6 +3309,12 @@
     "downloadCopied": "Scarica il link copiato",
     "quit": "Esci da Arroxy"
   },
+  "quick": {
+    "add": "Fissa il profilo “{profile}” nella barra di download",
+    "remove": "Togli il profilo “{profile}” dalla barra di download",
+    "full": "Nella barra di download c'è posto solo per {most} profili. Prima togline uno.",
+    "hint": "Fissa fino a {most} profili per tenerli nella barra di download."
+  },
   "switcher": {
     "label": "Profilo: {profile}. Cambia profilo",
     "labelNone": "Cambia profilo",

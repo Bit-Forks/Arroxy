@@ -3309,6 +3309,12 @@
     "downloadCopied": "Télécharger le lien copié",
     "quit": "Quitter Arroxy"
   },
+  "quick": {
+    "add": "Épingler « {profile} » dans la barre des nouveaux téléchargements",
+    "remove": "Retirer « {profile} » de la barre des nouveaux téléchargements",
+    "full": "La barre des nouveaux téléchargements peut contenir jusqu'à {most} profils. Retirez-en d'abord un.",
+    "hint": "Épinglez jusqu'à {most} profils pour les garder dans la barre des nouveaux téléchargements."
+  },
   "switcher": {
     "label": "Profil : {profile}. Changer de profil",
     "labelNone": "Changer de profil",

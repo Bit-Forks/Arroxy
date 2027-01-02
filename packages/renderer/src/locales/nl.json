@@ -3309,6 +3309,12 @@
     "downloadCopied": "Gekopieerde link downloaden",
     "quit": "Arroxy afsluiten"
   },
+  "quick": {
+    "add": "Profiel “{profile}” vastzetten in de downloadbalk",
+    "remove": "Profiel “{profile}” uit de downloadbalk halen",
+    "full": "In de downloadbalk is plaats voor {most} profielen. Haal er eerst één uit.",
+    "hint": "Zet maximaal {most} profielen vast om ze in de downloadbalk te houden."
+  },
   "switcher": {
     "label": "Profiel: {profile}. Profiel wisselen",
     "labelNone": "Profiel wisselen",

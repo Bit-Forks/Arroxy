@@ -3309,6 +3309,12 @@
     "downloadCopied": "Kopyalanan bağlantıyı indir",
     "quit": "Arroxy'den Çık"
   },
+  "quick": {
+    "add": "“{profile}” profilini bağlantı ekleme çubuğuna sabitle",
+    "remove": "“{profile}” profilini bağlantı ekleme çubuğundan kaldır",
+    "full": "Bağlantı ekleme çubuğuna en fazla {most} profil sığar. Önce birini çubuktan kaldırın.",
+    "hint": "Bağlantı ekleme çubuğunda tutmak için en fazla {most} profil sabitleyin."
+  },
   "switcher": {
     "label": "Profil: {profile}. Profili değiştir",
     "labelNone": "Profil değiştir",

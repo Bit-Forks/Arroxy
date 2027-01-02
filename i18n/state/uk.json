@@ -17542,6 +17542,26 @@
       },
       "review": "ok",
       "back": "Items of the side panel"
+    },
+    "value.DevicePref.quickProfiles": {
+      "hash": "42cf77625e221527",
+      "meaning": "53443c0bea392684",
+      "terms": {
+        "download": "завантаження",
+        "profile": "профіль"
+      },
+      "review": "ok",
+      "back": "Profiles on the bar for adding links"
+    },
+    "takes.quick_profiles": {
+      "hash": "821e713e06dea117",
+      "meaning": "1d51444328dee331",
+      "terms": {
+        "profile": "профіль",
+        "list": "список"
+      },
+      "review": "ok",
+      "back": "a list of at most {most} profiles"
     }
   },
   "renderer": {
@@ -43132,6 +43152,42 @@
       },
       "review": "ok",
       "back": "menu navigation order change order move shift rearrange hide conceal show remove items tabs left panel sidebar"
+    },
+    "quick.add": {
+      "hash": "99bb6344ed4da78e",
+      "meaning": "c710f6eee7a1919e",
+      "terms": {
+        "download": "завантаження"
+      },
+      "review": "ok",
+      "back": "Pin “{profile}” on the bar for adding links"
+    },
+    "quick.remove": {
+      "hash": "d6b4c2bc5ff2bde9",
+      "meaning": "03b74872b447a7e1",
+      "terms": {
+        "download": "завантаження"
+      },
+      "review": "ok",
+      "back": "Take “{profile}” off the bar for adding links"
+    },
+    "quick.full": {
+      "hash": "3a5ffe380d67c484",
+      "meaning": "8a9bcd2334fd7733",
+      "terms": {
+        "download": "завантаження"
+      },
+      "review": "ok",
+      "back": "No more than {most} profiles fit on the bar for adding links. Take one off first."
+    },
+    "quick.hint": {
+      "hash": "d063fbc6cd22830c",
+      "meaning": "b77d703b35db54de",
+      "terms": {
+        "download": "завантаження"
+      },
+      "review": "ok",
+      "back": "Pin up to {most} profiles so that they are always on the bar for adding links."
     }
   },
   "core": {
@@ -44653,16 +44709,6 @@
       "meaning": "ee3eb6e02cd8772b",
       "review": "ok",
       "back": "Cancel."
-    },
-    "notes.v1_4_0.before-you-start": {
-      "hash": "643b0a9d852c27dc",
-      "meaning": "f54c71e809c394d0",
-      "terms": {
-        "download": "завантаження",
-        "update": "оновлення"
-      },
-      "review": "ok",
-      "back": "On a server or in scripts, after the update Arroxy will start no new download until someone confirms once that they understand what it is for: run arroxy terms, in scripts arroxy terms --yes, or set ARROXY_TERMS=understood where Arroxy runs. This can be done before updating. A separate page asks onc"
     },
     "notes.v1_4_0.new-queue_lead": {
       "hash": "71bb4da684201c5b",

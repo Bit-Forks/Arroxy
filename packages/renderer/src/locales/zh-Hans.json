@@ -3309,6 +3309,12 @@
     "downloadCopied": "下载已复制的链接",
     "quit": "退出 Arroxy"
   },
+  "quick": {
+    "add": "将“{profile}”固定到链接输入栏",
+    "remove": "从链接输入栏取消固定“{profile}”",
+    "full": "链接输入栏最多可放 {most} 个预设。请先取消固定其中一个。",
+    "hint": "最多可将 {most} 个预设固定到链接输入栏。"
+  },
   "switcher": {
     "label": "预设：{profile}。切换预设",
     "labelNone": "切换预设",

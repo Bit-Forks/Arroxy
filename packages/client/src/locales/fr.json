@@ -188,7 +188,6 @@
     "star_ask": "Arroxy vous plaît ? Une étoile sur GitHub aide d'autres personnes à le découvrir.",
     "tip": "Une astuce sur ce qu'Arroxy sait faire",
     "usage_reports_on": "Les rapports d’utilisation anonymes sont activés. Arroxy envoie sa version, votre système et votre langue, et indique comment et quand Arroxy a été installé, à quelle fréquence les téléchargements ont fonctionné sur chaque site, pourquoi certains ont échoué, si vous y étiez connecté, comment le site a répondu et si Arroxy avait ce que le site demandait, et comment s’est passée la mise en place de ses outils. Il indique aussi comment vous l’utilisez, en se limitant aux noms : les fonctionnalités et les boutons utilisés (y compris la ligne de commande et les applications d’agents IA), si vous avez téléchargé des vidéos, de l’audio, des images ou d’autres fichiers (et le type de ces autres fichiers, comme ZIP ou PDF, jamais leur nom), les paramètres modifiés, et si ses demandes, par exemple de donner une étoile sur GitHub ou de laisser un commentaire, se sont affichées et si vous les avez acceptées. Notre serveur comptabilise aussi votre pays. Les rapports d’utilisation ne contiennent jamais vos liens, vos fichiers, vos identifiants de connexion ni les valeurs des paramètres",
-    "terms_unanswered": "Les nouveaux téléchargements attendent que vous ayez lu à quoi sert Arroxy et ce qui relève de vous{updated, select, true {. Ceux que vous avez déjà ajoutés se poursuivent} other {}}",
     "download_folder_unanswered": "Où enregistrer les téléchargements ? Tant que vous n’avez pas répondu, chacun est enregistré dans votre dossier habituel pour ce type de fichier, comme celui des vidéos ou de la musique",
     "start_at_login_unanswered": "Ouvrir Arroxy à l’ouverture de session ? Vos téléchargements se poursuivent alors sans que vous ayez à l’ouvrir. Tant que vous n’avez pas répondu, il ne démarre pas à l’ouverture de session",
     "profile_removed_active": "{count, plural, one {# appareil utilisait ce profil et utilise désormais {profile}} many {# d'appareils utilisaient ce profil et utilisent désormais {profile}} other {# appareils utilisaient ce profil et utilisent désormais {profile}}}",
@@ -845,7 +844,6 @@
     "title": "Avant de commencer",
     "title_updated": "Avant de continuer",
     "lead": "À quoi sert Arroxy, et ce qui relève de vous.",
-    "lead_updated": "Nouveau dans cette version : à quoi sert Arroxy, et ce qui relève de vous. Les téléchargements que vous avez déjà ajoutés se poursuivent ; les nouveaux attendent.",
     "point": {
       "for": "Pour les contenus que vous avez le droit de télécharger",
       "for_text": "Les vôtres, ceux que tout le monde peut copier, et ceux que leur propriétaire, le site ou la loi vous permet de télécharger. Merci de ne pas utiliser Arroxy pour autre chose.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Moteur de recherche",
       "searchOn": "Rechercher sur",
       "downloadsSide": "Côté du panneau Téléchargements",
+      "quickProfiles": "Profils dans la barre des nouveaux téléchargements",
       "downloadsPosition": "Position du panneau Téléchargements",
       "sidebarOrder": "Entrées de la barre latérale",
       "notifications": "Me prévenir quand Arroxy a besoin de moi",
@@ -2509,11 +2508,6 @@
       "commands": "Réinitialisez une partie avec son option : --settings, --profiles, --sign-ins ou --downloads.",
       "needsYes": "Rien n'a été réinitialisé. Ajoutez --yes pour réinitialiser sans confirmation"
     },
-    "terms": {
-      "started": "Merci. Les nouveaux téléchargements démarrent maintenant.",
-      "standing": "Vous avez déjà indiqué avoir compris : les nouveaux téléchargements démarrent donc.",
-      "unread": "Les nouveaux téléchargements attendent que vous indiquiez avoir compris : exécutez {command}"
-    },
     "goBack": {
       "noWayBack": "Cette installation d'Arroxy n'a remplacé aucune version précédente : il n'y a donc rien à restaurer.",
       "intro": "rollback: comment revenir à votre version précédente d'Arroxy. Arroxy ne fait aucune de ces étapes à votre place.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "un contact d'au plus {max} caractères",
     "search_words": "des mots séparés par un seul espace, sans espace au début ni à la fin",
     "search_words_at_most_characters": "des mots totalisant au plus {max} caractères",
+    "quick_profiles": "une liste d'au plus {most} profils",
     "at_most_screenshots": "au plus {max} captures d’écran",
     "at_most_one_of": "au plus un parmi {names}",
     "field_or_part": "l'un des champs {fields}, ou une partie de l'un d'eux via un chemin à points, comme {example}",

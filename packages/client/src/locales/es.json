@@ -188,7 +188,6 @@
     "star_ask": "¿Te gusta Arroxy? Una estrella en GitHub ayuda a que otros lo encuentren.",
     "tip": "Un consejo sobre algo que Arroxy puede hacer",
     "usage_reports_on": "Los informes de uso anónimos están activados. Arroxy envía su versión, cómo y cuándo se instaló, tu sistema e idioma, con qué frecuencia funcionaron las descargas en cada sitio, por qué fallaron algunas y si habías iniciado sesión en el sitio, cómo respondió el sitio y si Arroxy tenía lo que el sitio pedía, y cómo resultó la preparación de las herramientas de Arroxy. También envía cómo lo usas, pero solo los nombres: las funciones y los botones que usaste (también la línea de comandos y las aplicaciones de agentes de IA), si descargaste videos, audio, imágenes u otros archivos (y el tipo de esos otros archivos, como ZIP o PDF, nunca sus nombres), las configuraciones que cambiaste y si Arroxy te mostró solicitudes, como la de dar una estrella en GitHub o la de dejar comentarios, y si las aceptaste. Nuestro servidor también contabiliza tu país. Los informes de uso nunca contienen tus enlaces, archivos, datos de inicio de sesión ni el valor de una configuración",
-    "terms_unanswered": "Las descargas nuevas esperan hasta que leas para qué sirve Arroxy y qué te corresponde a ti{updated, select, true {. Las que ya habías agregado siguen en marcha} other {}}",
     "download_folder_unanswered": "¿Dónde se deben guardar las descargas? Hasta que respondas, cada una va a tu carpeta habitual para su tipo, como la de videos o la de música",
     "start_at_login_unanswered": "¿Abrir Arroxy al iniciar sesión? Así tus descargas continúan sin que tengas que abrirlo. Hasta que respondas, no se abre al iniciar sesión",
     "profile_removed_active": "{count, plural, one {# dispositivo usaba este perfil y ahora usa {profile}} many {# de dispositivos usaban este perfil y ahora usan {profile}} other {# dispositivos usaban este perfil y ahora usan {profile}}}",
@@ -845,7 +844,6 @@
     "title": "Antes de empezar",
     "title_updated": "Antes de continuar",
     "lead": "Para qué sirve Arroxy y qué te corresponde a ti.",
-    "lead_updated": "Nuevo en esta versión: para qué sirve Arroxy y qué te corresponde a ti. Las descargas que ya habías agregado siguen en marcha; las nuevas esperan.",
     "point": {
       "for": "Para contenido que tienes derecho a descargar",
       "for_text": "El tuyo propio, el que cualquiera puede copiar y el que su dueño, el sitio o la ley te permitan descargar. Por favor, no uses Arroxy para nada más.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Buscador",
       "searchOn": "Buscar en",
       "downloadsSide": "Lado del panel Descargas",
+      "quickProfiles": "Perfiles en la barra de nuevas descargas",
       "downloadsPosition": "Posición del panel Descargas",
       "sidebarOrder": "Entradas de la barra lateral",
       "notifications": "Avisarme cuando Arroxy me necesite",
@@ -2509,11 +2508,6 @@
       "commands": "Restablece una parte con su opción: --settings, --profiles, --sign-ins o --downloads.",
       "needsYes": "No se restableció nada. Agrega --yes para restablecer sin que se te pida confirmación"
     },
-    "terms": {
-      "started": "Gracias. Las descargas nuevas empiezan ahora.",
-      "standing": "Ya dijiste que lo entiendes, así que las descargas nuevas empiezan.",
-      "unread": "Las descargas nuevas esperan hasta que digas que lo entiendes: ejecuta {command}"
-    },
     "goBack": {
       "noWayBack": "Esta instalación de Arroxy no sustituyó a una anterior, así que no hay a qué volver.",
       "intro": "rollback: cómo volver a tu Arroxy anterior. Arroxy no hace nada de esto por ti.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "un contacto de {max} caracteres como máximo",
     "search_words": "palabras separadas por un solo espacio, sin espacios al principio ni al final",
     "search_words_at_most_characters": "palabras que sumen {max} caracteres como máximo",
+    "quick_profiles": "una lista de {most} perfiles como máximo",
     "at_most_screenshots": "como máximo {max} capturas de pantalla",
     "at_most_one_of": "como máximo uno de {names}",
     "field_or_part": "uno de {fields}, o una parte de uno mediante una ruta con puntos, como {example}",

@@ -18505,6 +18505,26 @@
       },
       "review": "ok",
       "back": "Sidebar items"
+    },
+    "value.DevicePref.quickProfiles": {
+      "hash": "42cf77625e221527",
+      "meaning": "53443c0bea392684",
+      "terms": {
+        "download": "다운로드",
+        "profile": "프로필"
+      },
+      "review": "ok",
+      "back": "Profiles on the link entry bar"
+    },
+    "takes.quick_profiles": {
+      "hash": "821e713e06dea117",
+      "meaning": "1d51444328dee331",
+      "terms": {
+        "profile": "프로필",
+        "list": "목록"
+      },
+      "review": "ok",
+      "back": "a list with {most} or fewer profiles"
     }
   },
   "renderer": {
@@ -45418,6 +45438,42 @@
       },
       "review": "ok",
       "back": "menu navigation (two spellings) left order sort rearrange change-order move shift hide hidden show items edit"
+    },
+    "quick.add": {
+      "hash": "99bb6344ed4da78e",
+      "meaning": "c710f6eee7a1919e",
+      "terms": {
+        "download": "다운로드"
+      },
+      "review": "ok",
+      "back": "Pin the “{profile}” profile to the link entry bar"
+    },
+    "quick.remove": {
+      "hash": "d6b4c2bc5ff2bde9",
+      "meaning": "03b74872b447a7e1",
+      "terms": {
+        "download": "다운로드"
+      },
+      "review": "ok",
+      "back": "Unpin the “{profile}” profile from the link entry bar"
+    },
+    "quick.full": {
+      "hash": "3a5ffe380d67c484",
+      "meaning": "8a9bcd2334fd7733",
+      "terms": {
+        "download": "다운로드"
+      },
+      "review": "ok",
+      "back": "Up to {most} profiles can be pinned to the link entry bar. Unpin one first."
+    },
+    "quick.hint": {
+      "hash": "d063fbc6cd22830c",
+      "meaning": "b77d703b35db54de",
+      "terms": {
+        "download": "다운로드"
+      },
+      "review": "ok",
+      "back": "You can pin up to {most} profiles to the link entry bar."
     }
   },
   "core": {
@@ -46926,16 +46982,6 @@
       "meaning": "ee3eb6e02cd8772b",
       "review": "ok",
       "back": "Cancel"
-    },
-    "notes.v1_4_0.before-you-start": {
-      "hash": "643b0a9d852c27dc",
-      "meaning": "f54c71e809c394d0",
-      "terms": {
-        "download": "다운로드",
-        "update": "업데이트"
-      },
-      "review": "ok",
-      "back": "On a server or in scripts, after this update Arroxy won't start new downloads until someone confirms once that they understand what it's for. Run arroxy terms (arroxy terms --yes in a script), or set ARROXY_TERMS=understood in Arroxy's environment, which you can do ahead of updating. The window show"
     },
     "notes.v1_4_0.new-queue_lead": {
       "hash": "71bb4da684201c5b",

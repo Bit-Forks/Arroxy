@@ -188,7 +188,6 @@
     "star_ask": "Arroxy가 마음에 드십니까? GitHub에서 Star를 누르면 다른 사람들이 Arroxy를 찾는 데 도움이 됩니다.",
     "tip": "Arroxy로 할 수 있는 일에 대한 팁",
     "usage_reports_on": "익명 사용 현황 보고가 켜져 있습니다. Arroxy는 자체 버전, 설치 방법과 시기, 사용자의 시스템과 언어, 사이트별 다운로드 성공 빈도, 일부 다운로드가 실패한 이유, 로그인 여부, 사이트가 어떻게 응답했는지, 사이트가 요구한 것을 Arroxy가 가지고 있었는지, 도구 준비 결과를 보냅니다. 사용 방식에 대해서는 다음 항목의 명칭만 보냅니다: 사용한 기능과 버튼(명령줄과 AI 에이전트 앱 포함), 다운로드한 항목의 종류(동영상, 오디오, 이미지, 기타 파일. 기타 파일의 경우 ZIP, PDF 같은 형식도 보고되지만 파일 이름은 절대 보고되지 않음), 변경한 설정, 그리고 GitHub에서 Star를 누르거나 피드백을 보내 달라는 등 Arroxy 요청의 표시 여부와 동의 여부입니다. 저희 서버는 사용자의 국가도 집계합니다. 사용 현황 보고에는 링크, 파일, 로그인 정보, 설정값이 절대 포함되지 않습니다",
-    "terms_unanswered": "Arroxy의 용도와 사용자의 책임에 대한 안내를 읽기 전까지 새 다운로드는 대기합니다{updated, select, true {. 이미 추가한 다운로드는 계속 진행됩니다} other {}}",
     "download_folder_unanswered": "다운로드를 어디에 저장하시겠습니까? 답변 전까지는 다운로드한 파일이 종류별로 평소 쓰는 폴더(동영상 폴더나 음악 폴더 등)에 저장됩니다",
     "start_at_login_unanswered": "로그인할 때 Arroxy를 여시겠습니까? 그러면 직접 열지 않아도 다운로드가 계속됩니다. 답변 전까지는 로그인 시 시작되지 않습니다",
     "profile_removed_active": "{count, plural, other {이 프로필을 사용하던 기기 #대가 이제 {profile} 프로필을 사용합니다}}",
@@ -845,7 +844,6 @@
     "title": "시작하기 전에",
     "title_updated": "계속하기 전에",
     "lead": "Arroxy의 용도와 사용자의 책임에 대한 안내입니다.",
-    "lead_updated": "이 버전에 새로 추가된 내용: Arroxy의 용도와 사용자의 책임에 대한 안내입니다. 이미 추가한 다운로드는 계속 진행되고, 새 다운로드는 대기합니다.",
     "point": {
       "for": "다운로드할 권리가 있는 콘텐츠를 위한 앱입니다",
       "for_text": "본인 소유의 콘텐츠, 누구나 복사할 수 있는 콘텐츠, 그리고 권리자나 사이트 또는 법에서 다운로드를 허용하는 콘텐츠가 이에 해당합니다. 그 밖의 용도로는 Arroxy를 사용하지 마세요.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "검색 엔진",
       "searchOn": "검색할 사이트",
       "downloadsSide": "다운로드 패널의 좌우 위치",
+      "quickProfiles": "링크 입력 바의 프로필",
       "downloadsPosition": "다운로드 패널 표시 방식",
       "sidebarOrder": "사이드바 항목",
       "notifications": "Arroxy에서 확인이 필요할 때 알림",
@@ -2509,11 +2508,6 @@
       "commands": "플래그로 원하는 부분을 초기화하세요: --settings, --profiles, --sign-ins 또는 --downloads.",
       "needsYes": "아무것도 초기화되지 않았습니다. 확인 없이 초기화하려면 --yes를 추가하세요"
     },
-    "terms": {
-      "started": "감사합니다. 이제 새 다운로드를 시작합니다.",
-      "standing": "이해했다고 이미 확인했으므로 새 다운로드가 시작됩니다.",
-      "unread": "이해했다고 확인하기 전까지 새 다운로드는 대기합니다. 실행할 명령: {command}"
-    },
     "goBack": {
       "noWayBack": "이번 Arroxy 설치는 이전 버전을 대체한 것이 아니므로 되돌아갈 버전이 없습니다.",
       "intro": "rollback: 이전 Arroxy로 되돌아가는 방법입니다. Arroxy는 이 작업을 대신 수행하지 않습니다.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "{max}자 이하의 연락처",
     "search_words": "앞뒤 공백 없이 공백 하나로 구분한 단어",
     "search_words_at_most_characters": "{max}자 이하의 검색어",
+    "quick_profiles": "프로필이 {most}개 이하인 목록",
     "at_most_screenshots": "스크린샷 최대 {max}개",
     "at_most_one_of": "{names} 중 최대 하나",
     "field_or_part": "{fields} 중 하나 또는 그 일부를 가리키는 점 구분 경로(예: {example})",

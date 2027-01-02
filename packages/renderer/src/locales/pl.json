@@ -3309,6 +3309,12 @@
     "downloadCopied": "Pobierz skopiowany link",
     "quit": "Zakończ Arroxy"
   },
+  "quick": {
+    "add": "Przypnij profil {profile} do paska dodawania linków",
+    "remove": "Odepnij profil {profile} od paska dodawania linków",
+    "full": "Limit profili na pasku dodawania linków: {most}. Najpierw odepnij jeden z nich.",
+    "hint": "Przypnij profile (maksymalnie {most}), aby mieć je na pasku dodawania linków."
+  },
   "switcher": {
     "label": "Profil: {profile}. Zmień profil",
     "labelNone": "Zmień profil",

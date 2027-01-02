@@ -3309,6 +3309,12 @@
     "downloadCopied": "Kopierten Link herunterladen",
     "quit": "Arroxy beenden"
   },
+  "quick": {
+    "add": "Profil „{profile}“ in der Download-Leiste anpinnen",
+    "remove": "Profil „{profile}“ aus der Download-Leiste entfernen",
+    "full": "In der Download-Leiste ist Platz für {most} Profile. Nehmen Sie zuerst eines heraus.",
+    "hint": "Pinnen Sie bis zu {most} Profile an, damit sie in der Download-Leiste bleiben."
+  },
   "switcher": {
     "label": "Profil: {profile}. Profil wechseln",
     "labelNone": "Profil wechseln",

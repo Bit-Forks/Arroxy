@@ -3309,6 +3309,12 @@
     "downloadCopied": "下載已複製的連結",
     "quit": "結束 Arroxy"
   },
+  "quick": {
+    "add": "將「{profile}」釘選到下載工具列",
+    "remove": "從下載工具列取消釘選「{profile}」",
+    "full": "下載工具列最多可放 {most} 個預設集。請先取消釘選其中一個。",
+    "hint": "最多可將 {most} 個預設集釘選到下載工具列。"
+  },
   "switcher": {
     "label": "預設集：{profile}。切換預設集",
     "labelNone": "切換預設集",

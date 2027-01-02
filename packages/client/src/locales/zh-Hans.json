@@ -188,7 +188,6 @@
     "star_ask": "喜欢 Arroxy 吗？在 GitHub 上点个星标，能帮助更多人发现它。",
     "tip": "关于 Arroxy 某项功能的小提示",
     "usage_reports_on": "匿名使用情况报告已开启。Arroxy 会发送自身的版本、安装方式和时间、你的系统和语言、各网站上下载成功的频率、下载失败的原因类别和你当时是否已登录该网站、网站如何回应、Arroxy 是否有网站所要求的内容，以及工具的准备情况。它还会发送使用情况，但只列出名称：你使用过的功能和按钮（包括命令行和 AI 智能体应用），你是否下载过视频、音频、图片或其他文件（以及这些其他文件的类型，例如 ZIP 或 PDF，但绝不包含文件名），你更改过的设置，以及 Arroxy 向你提出的请求（例如在 GitHub 上加星标或提供反馈）是否显示过、你是否同意。我们的服务器还会统计你所在的国家/地区。使用情况报告绝不包含你的链接、文件、登录信息或设置值",
-    "terms_unanswered": "在你读完 Arroxy 的用途和需要你自行负责的事之前，新的下载会一直等待{updated, select, true {。你之前添加的下载会继续进行} other {}}",
     "download_folder_unanswered": "下载内容要保存到哪里？在你回答之前，每项下载都会按类型保存到你的常用文件夹，例如视频或音乐文件夹",
     "start_at_login_unanswered": "登录时打开 Arroxy 吗？这样即使不手动打开 Arroxy，你的下载也会继续。在你回答之前，它不会在登录时启动",
     "profile_removed_active": "{count, plural, other {# 台设备曾使用此预设，现改用 {profile}}}",
@@ -845,7 +844,6 @@
     "title": "开始之前",
     "title_updated": "继续之前",
     "lead": "Arroxy 的用途，以及需要你自行负责的事。",
-    "lead_updated": "此版本新增：Arroxy 的用途，以及需要你自行负责的事。你之前添加的下载会继续进行，新的下载会等待。",
     "point": {
       "for": "用于下载你有权下载的内容",
       "for_text": "属于你自己的内容、任何人都可以复制的内容，以及内容所有者、网站或法律允许你下载的内容。请不要将 Arroxy 用于其他用途。",
@@ -1685,6 +1683,7 @@
       "searchEngine": "搜索引擎",
       "searchOn": "用于搜索的网站",
       "downloadsSide": "“下载”面板的位置",
+      "quickProfiles": "链接输入栏中的预设",
       "downloadsPosition": "“下载”面板的显示方式",
       "sidebarOrder": "侧边栏条目",
       "notifications": "在 Arroxy 需要我时通知我",
@@ -2509,11 +2508,6 @@
       "commands": "使用对应的参数重置某个部分：--settings、--profiles、--sign-ins 或 --downloads。",
       "needsYes": "未重置任何内容。若要不经询问直接重置，请加上 --yes"
     },
-    "terms": {
-      "started": "谢谢。新的下载现在开始。",
-      "standing": "你已表示了解，因此新的下载会开始。",
-      "unread": "在你表示了解之前，新的下载会一直等待：请运行 {command}"
-    },
     "goBack": {
       "noWayBack": "此 Arroxy 安装时没有替换更早的 Arroxy，因此没有可退回的版本。",
       "intro": "rollback：如何回退到你早先的 Arroxy。Arroxy 不会替你做其中任何一步。",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "不超过 {max} 个字符的联系方式",
     "search_words": "以单个空格分隔的词，首尾没有空格",
     "search_words_at_most_characters": "总长不超过 {max} 个字符的搜索词",
+    "quick_profiles": "最多含 {most} 个预设的列表",
     "at_most_screenshots": "最多 {max} 张截图",
     "at_most_one_of": "{names} 中最多一个",
     "field_or_part": "{fields} 之一，或用点分隔的路径指定其中一项的一部分，例如 {example}",

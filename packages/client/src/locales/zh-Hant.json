@@ -188,7 +188,6 @@
     "star_ask": "喜歡 Arroxy 嗎？在 GitHub 上為它加上星號，能幫助其他人找到它。",
     "tip": "關於 Arroxy 某項功能的小提示",
     "usage_reports_on": "匿名使用情況報告已開啟。Arroxy 會傳送其版本、安裝方式和時間、您的系統和語言、各網站上下載成功的頻率、部分下載失敗的原因類別和您當時是否已登入該網站、網站如何回應、Arroxy 是否有網站所要求的內容，以及 Arroxy 工具的準備結果。它也會傳送使用情況，但只列出名稱：您使用過的功能和按鈕（包括命令列和 AI 代理應用程式），您是否下載過影片、音訊、圖片或其他檔案（以及這些其他檔案的類型，例如 ZIP 或 PDF，但絕不包含檔案名稱），您變更過的設定，以及 Arroxy 向您提出的請求（例如在 GitHub 上加星號或提供意見回饋）是否顯示過、您是否同意。我們的伺服器也會統計您所在的國家/地區。使用情況報告絕不包含您的連結、檔案、登入資料或設定的值",
-    "terms_unanswered": "在您讀完 Arroxy 的用途和需要您自行負責的事之前，新的下載會一直等待{updated, select, true {。您先前加入的下載會繼續進行} other {}}",
     "download_folder_unanswered": "下載內容要儲存到哪裡？在您回答之前，各項下載會依類型存到您平常使用的資料夾，例如影片或音樂資料夾",
     "start_at_login_unanswered": "登入時開啟 Arroxy 嗎？這樣即使您沒有手動開啟 Arroxy，您的下載也會繼續。在您回答之前，它不會在登入時啟動",
     "profile_removed_active": "{count, plural, other {# 台裝置原本使用此預設集，現在改用「{profile}」}}",
@@ -845,7 +844,6 @@
     "title": "開始之前",
     "title_updated": "繼續之前",
     "lead": "Arroxy 的用途，以及需要您自行負責的事。",
-    "lead_updated": "此版本新增：Arroxy 的用途，以及需要您自行負責的事。您先前加入的下載會繼續進行，新的下載則會等待。",
     "point": {
       "for": "用於下載您有權下載的內容",
       "for_text": "您自己的內容、任何人都可以複製的內容，以及內容擁有者、網站或法律允許您下載的內容。請不要將 Arroxy 用於其他用途。",
@@ -1685,6 +1683,7 @@
       "searchEngine": "搜尋引擎",
       "searchOn": "用來搜尋的網站",
       "downloadsSide": "「下載」面板的左右位置",
+      "quickProfiles": "下載工具列上的預設集",
       "downloadsPosition": "「下載」面板的顯示方式",
       "sidebarOrder": "側邊欄條目",
       "notifications": "Arroxy 需要我處理時通知我",
@@ -2509,11 +2508,6 @@
       "commands": "使用對應的旗標重設某個部分：--settings、--profiles、--sign-ins 或 --downloads。",
       "needsYes": "未重設任何內容。若要不經詢問直接重設，請加上 --yes"
     },
-    "terms": {
-      "started": "謝謝。新的下載現在開始。",
-      "standing": "您已表示了解，因此新的下載會開始。",
-      "unread": "在您表示了解之前，新的下載會一直等待：請執行 {command}"
-    },
     "goBack": {
       "noWayBack": "這個 Arroxy 不是安裝在較早版本之上，因此沒有可以返回的版本。",
       "intro": "rollback：如何返回您先前的 Arroxy。Arroxy 不會替您執行任何步驟。",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "最多 {max} 個字元的聯絡方式",
     "search_words": "以單一空格分隔的字詞，開頭和結尾沒有空格",
     "search_words_at_most_characters": "總長不超過 {max} 個字元的搜尋字詞",
+    "quick_profiles": "最多含 {most} 個預設集的清單",
     "at_most_screenshots": "最多 {max} 張螢幕截圖",
     "at_most_one_of": "{names} 中最多一個",
     "field_or_part": "{fields} 之一，或以點分隔路徑指定其中一部分，例如 {example}",

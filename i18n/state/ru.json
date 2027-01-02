@@ -18757,6 +18757,26 @@
       },
       "review": "ok",
       "back": "Items of the sidebar"
+    },
+    "value.DevicePref.quickProfiles": {
+      "hash": "42cf77625e221527",
+      "meaning": "53443c0bea392684",
+      "terms": {
+        "download": "загрузка",
+        "profile": "профиль"
+      },
+      "review": "ok",
+      "back": "Profiles on the bar for adding links"
+    },
+    "takes.quick_profiles": {
+      "hash": "821e713e06dea117",
+      "meaning": "1d51444328dee331",
+      "terms": {
+        "profile": "профиль",
+        "list": "список"
+      },
+      "review": "ok",
+      "back": "a list of no more than {most} profiles"
     }
   },
   "renderer": {
@@ -45790,6 +45810,42 @@
       },
       "review": "ok",
       "back": "menu navigation order change-order move shift rearrange hide conceal show remove items tabs left panel sidebar"
+    },
+    "quick.add": {
+      "hash": "99bb6344ed4da78e",
+      "meaning": "c710f6eee7a1919e",
+      "terms": {
+        "download": "загрузка"
+      },
+      "review": "ok",
+      "back": "Pin “{profile}” on the bar for adding links"
+    },
+    "quick.remove": {
+      "hash": "d6b4c2bc5ff2bde9",
+      "meaning": "03b74872b447a7e1",
+      "terms": {
+        "download": "загрузка"
+      },
+      "review": "ok",
+      "back": "Take “{profile}” off the bar for adding links"
+    },
+    "quick.full": {
+      "hash": "3a5ffe380d67c484",
+      "meaning": "8a9bcd2334fd7733",
+      "terms": {
+        "download": "загрузка"
+      },
+      "review": "ok",
+      "back": "No more than {most} profiles fit on the bar for adding links. Take one off first."
+    },
+    "quick.hint": {
+      "hash": "d063fbc6cd22830c",
+      "meaning": "b77d703b35db54de",
+      "terms": {
+        "download": "загрузка"
+      },
+      "review": "ok",
+      "back": "Pin up to {most} profiles so that they are always on the bar for adding links."
     }
   },
   "core": {
@@ -47305,16 +47361,6 @@
       "meaning": "ee3eb6e02cd8772b",
       "review": "ok",
       "back": "Cancel the action"
-    },
-    "notes.v1_4_0.before-you-start": {
-      "hash": "643b0a9d852c27dc",
-      "meaning": "f54c71e809c394d0",
-      "terms": {
-        "download": "загрузка",
-        "update": "обновление"
-      },
-      "review": "ok",
-      "back": "On a server and in scripts Arroxy will not start new downloads after this update until someone confirms once that they understand what Arroxy is for. Run arroxy terms, arroxy terms --yes in a script, or set ARROXY_TERMS=understood where Arroxy runs, even before updating. A separate page asks once in"
     },
     "notes.v1_4_0.new-queue_lead": {
       "hash": "71bb4da684201c5b",

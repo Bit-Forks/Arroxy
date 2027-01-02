@@ -18683,6 +18683,26 @@
       },
       "review": "ok",
       "back": "Sidebar entries"
+    },
+    "value.DevicePref.quickProfiles": {
+      "hash": "42cf77625e221527",
+      "meaning": "53443c0bea392684",
+      "terms": {
+        "download": "下载",
+        "profile": "预设"
+      },
+      "review": "ok",
+      "back": "Presets in the link entry bar"
+    },
+    "takes.quick_profiles": {
+      "hash": "821e713e06dea117",
+      "meaning": "1d51444328dee331",
+      "terms": {
+        "profile": "预设",
+        "list": "列表"
+      },
+      "review": "ok",
+      "back": "a list containing at most {most} presets"
     }
   },
   "renderer": {
@@ -45720,6 +45740,42 @@
       },
       "review": "ok",
       "back": "side bar, edge bar, left side, menu, navigation, navigation bar, order, sort, adjust order, move, hide, show, entries, customize"
+    },
+    "quick.add": {
+      "hash": "99bb6344ed4da78e",
+      "meaning": "c710f6eee7a1919e",
+      "terms": {
+        "download": "下载"
+      },
+      "review": "ok",
+      "back": "Pin “{profile}” to the link entry bar"
+    },
+    "quick.remove": {
+      "hash": "d6b4c2bc5ff2bde9",
+      "meaning": "03b74872b447a7e1",
+      "terms": {
+        "download": "下载"
+      },
+      "review": "ok",
+      "back": "Unpin “{profile}” from the link entry bar"
+    },
+    "quick.full": {
+      "hash": "3a5ffe380d67c484",
+      "meaning": "8a9bcd2334fd7733",
+      "terms": {
+        "download": "下载"
+      },
+      "review": "ok",
+      "back": "The link entry bar can hold at most {most} presets. Unpin one of them first."
+    },
+    "quick.hint": {
+      "hash": "d063fbc6cd22830c",
+      "meaning": "b77d703b35db54de",
+      "terms": {
+        "download": "下载"
+      },
+      "review": "ok",
+      "back": "You can pin at most {most} presets to the link entry bar."
     }
   },
   "core": {
@@ -47233,16 +47289,6 @@
       "meaning": "ee3eb6e02cd8772b",
       "review": "ok",
       "back": "Cancel this"
-    },
-    "notes.v1_4_0.before-you-start": {
-      "hash": "643b0a9d852c27dc",
-      "meaning": "f54c71e809c394d0",
-      "terms": {
-        "download": "下载",
-        "update": "更新"
-      },
-      "review": "ok",
-      "back": "On a server or in scripts, after this update someone must first confirm once that they understand what Arroxy is for before it starts a new download. Run arroxy terms, or arroxy terms --yes in a script, or set ARROXY_TERMS=understood in Arroxy's environment, which you can do before updating. In the "
     },
     "notes.v1_4_0.new-queue_lead": {
       "hash": "71bb4da684201c5b",

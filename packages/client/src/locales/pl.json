@@ -188,7 +188,6 @@
     "star_ask": "Podoba Ci się Arroxy? Gwiazdka w serwisie GitHub pomaga innym trafić na Arroxy.",
     "tip": "Wskazówka o tym, co potrafi Arroxy",
     "usage_reports_on": "Anonimowe statystyki użytkowania są włączone. Arroxy wysyła swoją wersję, Twój system i język, informacje o tym, jak i kiedy zainstalowano Arroxy, jak często pobieranie działało w poszczególnych witrynach, dlaczego czasem się nie udawało i czy pobierano po zalogowaniu, jak odpowiedziała witryna i czy Arroxy miało to, o co poprosiła, oraz jak przebiegła konfiguracja narzędzi Arroxy. Wysyła też informacje o tym, jak korzystasz z Arroxy, tylko w postaci nazw: użyte funkcje i przyciski (w tym wiersz polecenia i aplikacje agentów AI), to, czy pobierano filmy, dźwięk, obrazy lub inne pliki (oraz typ tych innych plików, na przykład ZIP lub PDF, nigdy ich nazwy), zmienione ustawienia oraz to, czy prośby Arroxy, na przykład o gwiazdkę na GitHubie lub o opinię, pojawiły się i czy zostały zaakceptowane. Nasz serwer zlicza też kraje, w tym Twój. Statystyki użytkowania nigdy nie zawierają Twoich linków, plików, danych logowania ani wartości ustawień",
-    "terms_unanswered": "Nowe pobierania czekają, aż przeczytasz, do czego służy Arroxy i co zależy od Ciebie{updated, select, true {. Pobierania dodane wcześniej trwają dalej} other {}}",
     "download_folder_unanswered": "Gdzie zapisywać pobierane pliki? Dopóki nie odpowiesz, każdy trafia do folderu, którego zwykle używasz dla plików tego rodzaju, na przykład Filmy lub Muzyka",
     "start_at_login_unanswered": "Otwierać Arroxy przy logowaniu do systemu? Pobieranie będzie wtedy kontynuowane, nawet gdy nie otworzysz aplikacji. Dopóki nie odpowiesz, Arroxy nie uruchamia się po zalogowaniu",
     "profile_removed_active": "{count, plural, one {# urządzenie używało tego profilu i teraz używa profilu {profile}} few {# urządzenia używały tego profilu i teraz używają profilu {profile}} many {# urządzeń używało tego profilu i teraz używa profilu {profile}} other {# urządzenia używało tego profilu i teraz używa profilu {profile}}}",
@@ -845,7 +844,6 @@
     "title": "Zanim zaczniesz",
     "title_updated": "Zanim przejdziesz dalej",
     "lead": "Do czego służy Arroxy i co zależy od Ciebie.",
-    "lead_updated": "Nowość w tej wersji: do czego służy Arroxy i co zależy od Ciebie. Pobierania dodane wcześniej trwają dalej, nowe czekają.",
     "point": {
       "for": "Do treści, które masz prawo pobierać",
       "for_text": "To Twoje własne treści, te, które każdy może kopiować, oraz te, na których pobieranie pozwala Ci ich właściciel, witryna lub prawo. Prosimy, nie używaj Arroxy do niczego innego.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Wyszukiwarka",
       "searchOn": "Gdzie szukać",
       "downloadsSide": "Strona, po której jest panel „Pobieranie”",
+      "quickProfiles": "Profile na pasku dodawania linków",
       "downloadsPosition": "Położenie panelu „Pobieranie”",
       "sidebarOrder": "Pozycje paska bocznego",
       "notifications": "Powiadamiaj mnie, gdy Arroxy czegoś ode mnie potrzebuje",
@@ -2509,11 +2508,6 @@
       "commands": "Wskaż część do zresetowania: --settings, --profiles, --sign-ins lub --downloads.",
       "needsYes": "Niczego nie zresetowano. Dodaj --yes, aby zresetować bez pytania"
     },
-    "terms": {
-      "started": "Dziękujemy. Nowe pobierania teraz się rozpoczynają.",
-      "standing": "Twoje potwierdzenie, że to rozumiesz, jest już zapisane, więc nowe pobierania się rozpoczynają.",
-      "unread": "Nowe pobierania czekają, aż potwierdzisz, że to rozumiesz: uruchom {command}"
-    },
     "goBack": {
       "noWayBack": "Ta wersja Arroxy nie została zainstalowana na wcześniejszej, więc nie ma do czego wracać.",
       "intro": "rollback: jak wrócić do wcześniejszej wersji Arroxy. Arroxy nie zrobi tego za Ciebie.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "kontakt do {max} znaków",
     "search_words": "słowa rozdzielone pojedynczymi spacjami, bez spacji na początku i na końcu",
     "search_words_at_most_characters": "słowa liczące łącznie do {max} znaków",
+    "quick_profiles": "lista profili (najwyżej {most})",
     "at_most_screenshots": "do {max} zrzutów ekranu",
     "at_most_one_of": "najwyżej jedno z: {names}",
     "field_or_part": "jedno z pól {fields} lub jego część podana ścieżką z kropkami, np. {example}",

@@ -188,7 +188,6 @@
     "star_ask": "Arroxy'yi beğendiniz mi? GitHub'da vereceğiniz bir yıldız, başkalarının onu bulmasına yardımcı olur.",
     "tip": "Arroxy'nin yapabildiği bir şeyle ilgili ipucu",
     "usage_reports_on": "Anonim kullanım raporları açık. Arroxy; sürümünü, nasıl ve ne zaman yüklendiğini, sisteminizi, dilinizi, indirmelerin her sitede ne sıklıkta başarılı olduğunu, bazılarının neden başarısız olduğunu, o sitede oturumunuzun açık olup olmadığını, sitenin nasıl yanıt verdiğini, sitenin istediği şeyin Arroxy'de olup olmadığını ve kendi araçlarının kurulumunun nasıl gittiğini gönderir. Arroxy'yi nasıl kullandığınızı da bildirir ve bunun için yalnızca adları kullanır: kullandığınız özellikler ve düğmeler (komut satırı ve yapay zekâ ajanı uygulamaları dahil), video, ses, resim veya başka dosyalar indirip indirmediğiniz (diğer dosyalar için ZIP veya PDF gibi dosya türleri de bildirilir, dosya adları ise hiçbir zaman bildirilmez), değiştirdiğiniz ayarlar ve Arroxy'nin isteklerinin (örneğin GitHub'da yıldız verme veya geri bildirim gönderme isteğinin) gösterilip gösterilmediği ile bu isteklere evet deyip demediğiniz. Sunucumuz ülkenizi de sayıma katar. Kullanım raporları bağlantılarınızı, dosyalarınızı, oturum açma bilgilerinizi veya bir ayarın değerini asla içermez",
-    "terms_unanswered": "Arroxy'nin ne için olduğunu ve nelerin sizin sorumluluğunuzda olduğunu okuyana kadar yeni indirmeler bekler{updated, select, true {. Daha önce eklediğiniz indirmeler devam eder} other {}}",
     "download_folder_unanswered": "İndirmeler nereye kaydedilsin? Siz yanıt verene kadar her indirme, o tür dosyalar için genellikle kullandığınız klasöre gider; örneğin Videolar veya Müzik klasörüne",
     "start_at_login_unanswered": "Oturum açtığınızda Arroxy açılsın mı? Böylece indirmeleriniz siz Arroxy'yi açmadan devam eder. Siz yanıt verene kadar Arroxy, oturum açtığınızda başlamaz",
     "profile_removed_active": "{count, plural, one {# cihaz bu profili kullanıyordu ve artık {profile} profilini kullanıyor} other {# cihaz bu profili kullanıyordu ve artık {profile} profilini kullanıyor}}",
@@ -845,7 +844,6 @@
     "title": "Başlamadan önce",
     "title_updated": "Devam etmeden önce",
     "lead": "Arroxy'nin ne için olduğu ve nelerin sizin sorumluluğunuzda olduğu.",
-    "lead_updated": "Bu sürümde yeni: Arroxy'nin ne için olduğu ve nelerin sizin sorumluluğunuzda olduğu. Daha önce eklediğiniz indirmeler devam eder; yeniler bekler.",
     "point": {
       "for": "İndirme hakkınız olan içerikler için",
       "for_text": "Kendi içerikleriniz, herkesin kopyalayabileceği içerikler ve sahibinin, sitenin veya yasaların indirmenize izin verdiği içerikler. Lütfen Arroxy'yi başka bir şey için kullanmayın.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Arama motoru",
       "searchOn": "Arama yapılacak site",
       "downloadsSide": "İndirmeler panelinin bulunduğu taraf",
+      "quickProfiles": "Bağlantı ekleme çubuğundaki profiller",
       "downloadsPosition": "İndirmeler panelinin konumu",
       "sidebarOrder": "Kenar çubuğu öğeleri",
       "notifications": "Arroxy'nin bana ihtiyacı olduğunda bildir",
@@ -2509,11 +2508,6 @@
       "commands": "Nelerin sıfırlanacağını komut satırı seçenekleriyle belirtin: --settings, --profiles, --sign-ins veya --downloads.",
       "needsYes": "Hiçbir şey sıfırlanmadı. Sorulmadan sıfırlamak için --yes ekleyin"
     },
-    "terms": {
-      "started": "Teşekkürler. Yeni indirmeler şimdi başlıyor.",
-      "standing": "Anladığınızı daha önce belirttiniz, bu yüzden yeni indirmeler başlar.",
-      "unread": "Anladığınızı belirtene kadar yeni indirmeler bekler: {command} komutunu çalıştırın"
-    },
     "goBack": {
       "noWayBack": "Bu Arroxy önceki bir Arroxy'nin üzerine kurulmadı, bu yüzden geri dönülecek bir şey yok.",
       "intro": "rollback: önceki Arroxy'nize nasıl geri dönülür. Arroxy bunların hiçbirini sizin yerinize yapmaz.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "en fazla {max} karakterlik bir iletişim bilgisi",
     "search_words": "aralarında tek boşluk bulunan, başında ve sonunda boşluk olmayan sözcükler",
     "search_words_at_most_characters": "toplam en fazla {max} karakterlik sözcükler",
+    "quick_profiles": "en fazla {most} profilden oluşan bir liste",
     "at_most_screenshots": "en fazla {max} ekran görüntüsü",
     "at_most_one_of": "{names} arasından en fazla biri",
     "field_or_part": "{fields} alanlarından biri ya da noktalı bir yolla bunlardan birinin bir parçası, örneğin {example}",

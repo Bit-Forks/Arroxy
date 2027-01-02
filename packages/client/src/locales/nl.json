@@ -188,7 +188,6 @@
     "star_ask": "Bevalt Arroxy je? Een ster op GitHub helpt anderen het te vinden.",
     "tip": "Een tip over iets wat Arroxy kan",
     "usage_reports_on": "Anonieme gebruiksrapporten staan aan. Arroxy verstuurt zijn versie, je systeem en taal en meldt hoe en wanneer de app is geïnstalleerd, hoe vaak downloads per site zijn gelukt, waarom sommige zijn mislukt, of je er was aangemeld, hoe de site antwoordde, of Arroxy had waar de site om vroeg en hoe het klaarzetten van zijn hulpprogramma's verliep. Arroxy geeft ook door hoe je de app gebruikt en vermeldt daarbij alleen namen: de functies en knoppen die je hebt gebruikt (ook de opdrachtregel en apps van AI-agents), of je video's, audio, afbeeldingen of andere bestanden hebt gedownload (en het type van die andere bestanden, zoals ZIP of PDF, nooit hun namen), de instellingen die je hebt gewijzigd en of je een verzoek van Arroxy te zien kreeg, bijvoorbeeld om een ster op GitHub of om feedback, en of je daarop ja hebt gezegd. Onze server telt ook je land mee. De gebruiksrapporten bevatten nooit je links, bestanden, aanmeldgegevens of de waarden van instellingen",
-    "terms_unanswered": "Nieuwe downloads wachten totdat je hebt gelezen waar Arroxy voor bedoeld is en waar je zelf verantwoordelijk voor bent{updated, select, true {. Downloads die je al had toegevoegd, lopen gewoon door} other {}}",
     "download_folder_unanswered": "Waar moeten downloads heen? Totdat je antwoordt, gaat elke download naar je gebruikelijke map voor dat soort bestand, zoals je map voor video's of muziek",
     "start_at_login_unanswered": "Arroxy openen wanneer je inlogt? Je downloads gaan dan verder zonder dat je Arroxy opent. Totdat je antwoordt, start het niet bij het inloggen",
     "profile_removed_active": "{count, plural, one {# apparaat gebruikte dit profiel en gebruikt nu {profile}} other {# apparaten gebruikten dit profiel en gebruiken nu {profile}}}",
@@ -845,7 +844,6 @@
     "title": "Voordat je begint",
     "title_updated": "Voordat je verdergaat",
     "lead": "Waar Arroxy voor bedoeld is, en waar je zelf verantwoordelijk voor bent.",
-    "lead_updated": "Nieuw in deze versie: waar Arroxy voor bedoeld is, en waar je zelf verantwoordelijk voor bent. Downloads die je al had toegevoegd, lopen gewoon door; nieuwe wachten.",
     "point": {
       "for": "Voor materiaal dat je mag downloaden",
       "for_text": "Je eigen materiaal, materiaal dat iedereen mag kopiëren, en materiaal waarvan de eigenaar, de site of de wet toestaat dat je het downloadt. Gebruik Arroxy alsjeblieft niet voor iets anders.",
@@ -1685,6 +1683,7 @@
       "searchEngine": "Zoekmachine",
       "searchOn": "Zoeken op",
       "downloadsSide": "Kant van het paneel Downloads",
+      "quickProfiles": "Profielen in de downloadbalk",
       "downloadsPosition": "Positie van het paneel Downloads",
       "sidebarOrder": "Items in de zijbalk",
       "notifications": "Laat het me weten als Arroxy me nodig heeft",
@@ -2509,11 +2508,6 @@
       "commands": "Geef aan welk onderdeel je wilt resetten: --settings, --profiles, --sign-ins of --downloads.",
       "needsYes": "Er is niets gereset. Voeg --yes toe om zonder bevestigingsvraag te resetten"
     },
-    "terms": {
-      "started": "Bedankt. Nieuwe downloads starten nu.",
-      "standing": "Je hebt al aangegeven dat je het begrijpt, dus nieuwe downloads starten gewoon.",
-      "unread": "Nieuwe downloads wachten totdat je aangeeft dat je het begrijpt: voer {command} uit"
-    },
     "goBack": {
       "noWayBack": "Deze Arroxy is niet over een eerdere Arroxy heen geïnstalleerd, dus er is niets om naar terug te gaan.",
       "intro": "rollback: zo ga je terug naar je eerdere Arroxy. Arroxy doet hier niets van voor je.",
@@ -2941,6 +2935,7 @@
     "contact_at_most_characters": "contactgegevens van maximaal {max} tekens",
     "search_words": "woorden met telkens één spatie ertussen, zonder spatie aan het begin of eind",
     "search_words_at_most_characters": "woorden van samen hoogstens {max} tekens",
+    "quick_profiles": "een lijst van maximaal {most} profielen",
     "at_most_screenshots": "hoogstens {max} schermafbeeldingen",
     "at_most_one_of": "hoogstens één van {names}",
     "field_or_part": "een van {fields}, of een deel daarvan via een pad met punten, zoals {example}",
