@@ -19,6 +19,8 @@
 // Requests under way on a connection closed so fail with a `DeadConnection`
 // among their causes (`diedUnder`); those not sent yet go out on a new one.
 
+import * as diagnostics from "node:diagnostics_channel";
+import type { ClientHttp2Session, ClientHttp2Stream } from "node:http2";
 import * as net from "node:net";
 import * as os from "node:os";
 import * as tls from "node:tls";
@@ -71,12 +73,34 @@ export const diedUnder = (e: unknown): boolean => {
   return false;
 };
 
+// The pings are this module's own: undici's end a connection as soon as one is
+// unanswered when the next is due, though on a slow line its answer waits
+// behind data that still comes.  Undici tells nobody of its session, so that is
+// met at its first request, by the socket under it, marked with how often.
+const PINGED: unique symbol = Symbol("pinged");
+type Marked = { [PINGED]?: number };
+const pinging = new WeakSet<ClientHttp2Session>();
+diagnostics.subscribe("http2.client.stream.created", (message) => {
+  const session = (message as { readonly stream: ClientHttp2Stream }).stream.session as
+    | ClientHttp2Session
+    | undefined;
+  const every = (session?.socket as Marked | undefined)?.[PINGED];
+  if (session === undefined || every === undefined || pinging.has(session)) return;
+  pinging.add(session);
+  const ping = setInterval(() => {
+    if (!session.closed && !session.destroyed) session.ping(() => {});
+  }, every);
+  ping.unref();
+  session.once("close", () => clearInterval(ping));
+});
+
 const closeOnceDead = (socket: net.Socket, looks: Looks) => {
   // None through a proxy's tunnel that doesn't tell it, or one the OS lists
   // otherwise: such a connection is told by its silence alone.
   const address = socket.localAddress;
   const placed = address !== undefined && looks.addresses()?.has(address) === true;
   const pinged = socket instanceof tls.TLSSocket && socket.alpnProtocol === "h2";
+  if (pinged) (socket as Marked)[PINGED] = looks.ping;
   let missing = 0;
   let read = socket.bytesRead;
   let written = socket.bytesWritten;
@@ -116,7 +140,7 @@ export const closingDead = (looks: Looks = LOOKS) => ({
           });
     return new Undici.Pool(origin, {
       ...o,
-      h2Options: { pingInterval: looks.ping },
+      h2Options: { pingInterval: 0 },
       connect: (to: Undici.buildConnector.Options, done: Undici.buildConnector.Callback) =>
         connect(to, (...got) => {
           // A failed connect gives its error alone, whatever the types say.
